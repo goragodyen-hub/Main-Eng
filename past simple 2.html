@@ -1,0 +1,1599 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ติวเข้ม Past Simple vs. Past Continuous (ฉบับสมบูรณ์ ม.2)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ==========================================================================
+           Earthy Botanical Matte Theme (Forest Teal & Warm Walnut — Calm Low-Glare)
+           ========================================================================== */
+        :root {
+            --bg-body: #263B2D;
+            --bg-header: rgba(21, 61, 54, 0.94);
+            --bg-card: #1C4D44;
+            --bg-sub: #153D36;
+            --bg-input: #11322C;
+            --text-main: #F4ECD8;
+            --text-secondary: #D9E5DF;
+            --text-muted: #A9C2BA;
+            --border-color: rgba(244, 236, 216, 0.22);
+            --border-subtle: rgba(244, 236, 216, 0.14);
+
+            --cyan: #E5BC92;
+            --cyan-bg: rgba(229, 188, 146, 0.16);
+            --cyan-border: rgba(229, 188, 146, 0.42);
+
+            --amber: #F7DBB8;
+            --amber-bg: rgba(247, 219, 184, 0.16);
+            --amber-border: rgba(247, 219, 184, 0.40);
+
+            --emerald: #92B26D;
+            --emerald-bg: rgba(146, 178, 109, 0.20);
+            --emerald-border: rgba(146, 178, 109, 0.48);
+
+            --rose: #E5988B;
+            --rose-bg: rgba(229, 152, 139, 0.18);
+            --rose-border: rgba(229, 152, 139, 0.45);
+
+            --shadow-card: 0 12px 26px rgba(10, 22, 16, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+            --font-th: "Prompt", "Outfit", sans-serif;
+            --font-en: "Outfit", "Prompt", sans-serif;
+        }
+
+        /* CLEAN WHITE / PRINT A4 MODE */
+        body.light-mode {
+            --bg-body: #f8fafc;
+            --bg-header: rgba(255, 255, 255, 0.96);
+            --bg-card: #ffffff;
+            --bg-sub: #f1f5f9;
+            --bg-input: #ffffff;
+            --text-main: #0f172a;
+            --text-secondary: #1e293b;
+            --text-muted: #475569;
+            --border-color: #cbd5e1;
+            --border-subtle: #e2e8f0;
+            --shadow-card: 0 2px 10px rgba(15, 23, 42, 0.06);
+        }
+
+        .scenic-backdrop { display: none !important; }
+        .botanical-bg {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .leaf-cluster { position: absolute; filter: drop-shadow(0 12px 24px rgba(8, 20, 14, 0.35)); }
+        .leaf-tr { top: -30px; right: -30px; width: 320px; height: 320px; opacity: 0.65; }
+        .leaf-bl { bottom: -30px; left: -35px; width: 340px; height: 340px; opacity: 0.62; }
+        .leaf-pattern {
+            position: absolute;
+            inset: 0;
+            opacity: 0.07;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cpath d='M30 130 C30 70, 90 30, 135 25 C125 80, 85 125, 30 130 Z' fill='none' stroke='%23F4ECD8' stroke-width='1.5'/%3E%3Cpath d='M30 130 L135 25' stroke='%23F4ECD8' stroke-width='1'/%3E%3C/svg%3E");
+            background-size: 160px 160px;
+        }
+        body.light-mode .botanical-bg { display: none !important; }
+        @media print { .botanical-bg { display: none !important; } }
+        body:not(.light-mode) {
+            background: linear-gradient(160deg, #2B4232 0%, #3E5942 48%, #263B2D 100%) !important;
+            background-attachment: fixed !important;
+        }
+        main, header { position: relative; z-index: 1; }
+        header { z-index: 100; }
+        .card, .q-card, .cartoon-card { border-radius: 22px !important; }
+        .btn, .tab-btn { border-radius: 9999px !important; }
+
+        /* ==========================================================================
+           BASE & RESET STYLES
+           ========================================================================== */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            font-family: var(--font-th);
+            line-height: 1.65;
+            padding-bottom: 60px;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        .en {
+            font-family: var(--font-en);
+        }
+
+        .container {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        /* ==========================================================================
+           STICKY HEADER & NAVIGATION TABS
+           ========================================================================== */
+        header {
+            position: relative;
+            z-index: 10;
+            background-color: var(--bg-header);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 14px 0 10px 0;
+        }
+
+        .header-top {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .title-group h1 {
+            font-size: 1.35rem;
+            font-weight: 800;
+            line-height: 1.3;
+            letter-spacing: -0.01em;
+        }
+
+        .badges {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 4px;
+        }
+
+        .badge {
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 2px 10px;
+            border-radius: 999px;
+        }
+
+        .badge-cyan {
+            background: var(--cyan-bg);
+            color: var(--cyan);
+            border: 1px solid var(--cyan-border);
+        }
+
+        .badge-amber {
+            background: var(--amber-bg);
+            color: var(--amber);
+            border: 1px solid var(--amber-border);
+        }
+
+        .header-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 9px 14px;
+            border-radius: 12px;
+            font-family: var(--font-th);
+            font-size: 0.88rem;
+            font-weight: 700;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: transform 0.12s ease, opacity 0.2s ease, background-color 0.2s ease;
+            user-select: none;
+        }
+
+        .btn:active {
+            transform: scale(0.96);
+        }
+
+        .btn-primary {
+            background-color: #0284c7;
+            color: #ffffff;
+        }
+        .btn-primary:hover { background-color: #0369a1; }
+
+        .btn-emerald {
+            background-color: #059669;
+            color: #ffffff;
+        }
+        .btn-emerald:hover { background-color: #047857; }
+
+        .btn-amber {
+            background-color: #d97706;
+            color: #ffffff;
+        }
+        .btn-amber:hover { background-color: #b45309; }
+
+        .btn-outline {
+            background-color: var(--bg-card);
+            color: var(--text-main);
+            border-color: var(--border-color);
+        }
+        .btn-outline:hover {
+            border-color: var(--cyan);
+        }
+
+        /* Navigation Tabs */
+        .tabs-nav {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            margin-top: 12px;
+            padding-top: 10px;
+            border-top: 1px solid var(--border-subtle);
+            scrollbar-width: none;
+        }
+        .tabs-nav::-webkit-scrollbar { display: none; }
+
+        .tab-btn {
+            white-space: nowrap;
+            padding: 9px 15px;
+            border-radius: 12px;
+            font-family: var(--font-th);
+            font-size: 0.9rem;
+            font-weight: 700;
+            background: transparent;
+            color: var(--text-muted);
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .tab-btn:hover {
+            color: var(--text-main);
+            background: var(--bg-card);
+        }
+
+        .tab-btn.active {
+            background-color: var(--cyan);
+            color: #082f49;
+            box-shadow: 0 2px 10px rgba(56, 189, 248, 0.3);
+        }
+
+        body.light-mode .tab-btn.active {
+            background-color: #0284c7;
+            color: #ffffff;
+        }
+
+        /* ==========================================================================
+           LAYOUT CARDS, GRIDS & TYPOGRAPHY
+           ========================================================================== */
+        main {
+            margin-top: 22px;
+        }
+
+        .tab-panel {
+            display: none;
+            animation: fadeIn 0.25s ease;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        /* Expanded A4 Mode on Screen */
+        body.a4-expanded .tab-panel {
+            display: block !important;
+            margin-bottom: 28px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow-card);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .section-num {
+            width: 32px;
+            height: 32px;
+            border-radius: 10px;
+            background: var(--cyan-bg);
+            color: var(--cyan);
+            border: 1px solid var(--cyan-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        .section-title {
+            font-size: 1.18rem;
+            font-weight: 800;
+        }
+
+        .sub-box {
+            background-color: var(--bg-sub);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 14px 16px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 16px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 16px;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+            gap: 14px;
+        }
+
+        /* Tables */
+        .table-wrap {
+            overflow-x: auto;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.93rem;
+        }
+
+        th, td {
+            padding: 11px 14px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background-color: var(--bg-sub);
+            font-weight: 800;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .txt-cyan { color: var(--cyan); font-weight: 700; }
+        .txt-amber { color: var(--amber); font-weight: 700; }
+        .txt-emerald { color: var(--emerald); font-weight: 700; }
+        .txt-rose { color: var(--rose); font-weight: 700; }
+        .txt-muted { color: var(--text-muted); font-size: 0.86rem; }
+
+        /* ==========================================================================
+           INTERACTIVE QUIZ ELEMENTS
+           ========================================================================== */
+        .quiz-header-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding-bottom: 14px;
+            margin-bottom: 16px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .score-pill {
+            padding: 6px 14px;
+            border-radius: 12px;
+            background: var(--emerald-bg);
+            color: var(--emerald);
+            border: 1px solid var(--emerald-border);
+            font-weight: 800;
+            font-size: 0.95rem;
+        }
+
+        .q-item {
+            background-color: var(--bg-sub);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 15px;
+            margin-bottom: 12px;
+            transition: border-color 0.2s ease;
+        }
+
+        .q-item.correct { border-color: var(--emerald); }
+        .q-item.wrong { border-color: var(--rose); }
+
+        .choice-group {
+            display: inline-flex;
+            gap: 6px;
+            padding: 4px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 11px;
+            margin: 4px 6px;
+            vertical-align: middle;
+        }
+
+        .choice-btn {
+            padding: 6px 12px;
+            border-radius: 8px;
+            border: none;
+            background: transparent;
+            color: var(--text-main);
+            font-family: var(--font-en);
+            font-weight: 700;
+            font-size: 0.88rem;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .choice-btn:hover {
+            background: var(--cyan-bg);
+        }
+
+        .choice-btn.selected {
+            background: var(--cyan);
+            color: #082f49;
+        }
+
+        body.light-mode .choice-btn.selected {
+            background: #0284c7;
+            color: #ffffff;
+        }
+
+        .blank-input {
+            font-family: var(--font-en);
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text-main);
+            background-color: var(--bg-input);
+            border: 1.5px solid var(--border-color);
+            border-radius: 9px;
+            padding: 6px 10px;
+            width: 155px;
+            margin: 3px 4px;
+            transition: border-color 0.2s ease;
+        }
+
+        .blank-input:focus {
+            outline: none;
+            border-color: var(--cyan);
+        }
+
+        .blank-input.input-ok {
+            border-color: var(--emerald);
+            color: var(--emerald);
+        }
+
+        .blank-input.input-err {
+            border-color: var(--rose);
+            color: var(--rose);
+        }
+
+        .feedback-box {
+            margin-top: 10px;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-size: 0.88rem;
+            line-height: 1.55;
+        }
+
+        .fb-ok {
+            background: var(--emerald-bg);
+            color: var(--emerald);
+            border: 1px solid var(--emerald-border);
+        }
+
+        .fb-err {
+            background: var(--rose-bg);
+            color: var(--rose);
+            border: 1px solid var(--rose-border);
+        }
+
+        .fb-hint {
+            background: var(--amber-bg);
+            color: var(--amber);
+            border: 1px solid var(--amber-border);
+        }
+
+        .action-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 18px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Toast notification */
+        #toastMsg {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #0284c7;
+            color: #fff;
+            padding: 12px 18px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+            z-index: 999;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+        }
+        #toastMsg.show { opacity: 1; }
+
+        /* ==========================================================================
+           A4 PRINT STYLESHEET (@media print)
+           ========================================================================== */
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 12mm;
+            }
+            body {
+                background: #ffffff !important;
+                color: #000000 !important;
+                padding-bottom: 0 !important;
+                font-size: 10.5pt !important;
+            }
+            header {
+                position: static !important;
+                background: #ffffff !important;
+                border-bottom: 2px solid #000000 !important;
+                padding: 0 0 10px 0 !important;
+            }
+            .no-print, .tabs-nav, .header-actions, .action-bar, #toastMsg {
+                display: none !important;
+            }
+            .tab-panel {
+                display: block !important;
+                margin-bottom: 18px !important;
+                animation: none !important;
+                opacity: 1 !important;
+                transform: none !important;
+            }
+            .print-page-break {
+                page-break-before: always;
+                break-before: page;
+            }
+            .card, .sub-box, .q-item {
+                background: #ffffff !important;
+                border: 1px solid #94a3b8 !important;
+                box-shadow: none !important;
+                color: #000000 !important;
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+            th {
+                background: #f1f5f9 !important;
+                color: #000000 !important;
+            }
+            .txt-cyan, .txt-amber, .txt-emerald, .txt-rose {
+                color: #000000 !important;
+                text-decoration: underline;
+            }
+            .blank-input {
+                border: none !important;
+                border-bottom: 1.5px solid #000000 !important;
+                border-radius: 0 !important;
+                background: transparent !important;
+                color: #000000 !important;
+            }
+            .choice-group {
+                border: 1px solid #64748b !important;
+                background: #ffffff !important;
+            }
+            .choice-btn {
+                color: #000000 !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Earthy Botanical Leaves Backdrop -->
+    <div class="botanical-bg" aria-hidden="true">
+        <div class="leaf-pattern"></div>
+        <svg class="leaf-cluster leaf-tr" viewBox="0 0 320 320" fill="none">
+            <path d="M295 15 C220 20, 155 75, 130 155 C205 150, 275 95, 295 15 Z" fill="#5D8464"/>
+            <path d="M295 15 L130 155" stroke="#92B26D" stroke-width="2" opacity="0.6"/>
+            <path d="M310 95 C245 100, 195 145, 175 210 C240 205, 290 160, 310 95 Z" fill="#8A6546" opacity="0.88"/>
+            <path d="M310 95 L175 210" stroke="#D39F72" stroke-width="1.8" opacity="0.55"/>
+        </svg>
+        <svg class="leaf-cluster leaf-bl" viewBox="0 0 360 360" fill="none">
+            <path d="M20 340 C30 245, 95 170, 195 145 C180 240, 115 315, 20 340 Z" fill="#4E7355"/>
+            <path d="M20 340 L195 145" stroke="#92B26D" stroke-width="2.2" opacity="0.55"/>
+            <path d="M-10 245 C45 190, 115 160, 185 175 C135 235, 65 265, -10 245 Z" fill="#7D5A3D" opacity="0.85"/>
+            <path d="M-10 245 L185 175" stroke="#CFA97E" stroke-width="1.8" opacity="0.5"/>
+        </svg>
+    </div>
+    <!-- WaveDrop2 Scenic Backdrop -->
+    <div class="scenic-backdrop" aria-hidden="true">
+        <div class="scenic-sun"></div>
+        <div class="scenic-dune dune-far"></div>
+        <div class="scenic-dune dune-mid"></div>
+        <div class="scenic-dune dune-near"></div>
+        <div class="scenic-water"></div>
+        <svg class="scenic-leaves leaves-top-left" viewBox="0 0 220 220" fill="none">
+            <ellipse cx="42" cy="54" rx="46" ry="22" transform="rotate(-38 42 54)" fill="#A3B086" opacity="0.82"/>
+            <ellipse cx="96" cy="36" rx="40" ry="18" transform="rotate(-14 96 36)" fill="#B5C099" opacity="0.72"/>
+            <ellipse cx="24" cy="116" rx="44" ry="20" transform="rotate(-62 24 116)" fill="#8C9970" opacity="0.76"/>
+        </svg>
+        <svg class="scenic-leaves leaves-bottom-left" viewBox="0 0 240 240" fill="none">
+            <ellipse cx="38" cy="172" rx="56" ry="24" transform="rotate(-32 38 172)" fill="#97A479" opacity="0.78"/>
+            <ellipse cx="92" cy="204" rx="48" ry="20" transform="rotate(-12 92 204)" fill="#AEBA92" opacity="0.7"/>
+            <ellipse cx="18" cy="114" rx="42" ry="18" transform="rotate(-55 18 114)" fill="#7E8B62" opacity="0.65"/>
+        </svg>
+    </div>
+
+    <!-- =====================================================================
+         STICKY HEADER & CONTROLS
+         ===================================================================== -->
+    <header>
+        <div class="container">
+            <div class="header-top">
+                <div class="title-group">
+                    <div class="badges">
+                        <span class="badge badge-cyan">English Grammar • ม.2 (Grade 8)</span>
+                        <span class="badge badge-amber">สรุปเนื้อหาฉบับสมบูรณ์ + แบบทดสอบรวม 40 ข้อ</span>
+                    </div>
+                    <h1>ติวเข้ม <span class="en txt-cyan">Past Simple</span> vs. <span class="en txt-amber">Past Continuous</span></h1>
+                </div>
+
+                <div class="header-actions no-print">
+                    <a href="index.html" class="btn btn-outline" style="text-decoration: none;">
+                        <span>🏠</span>
+                        <span>กลับหน้า Home</span>
+                    </a>
+                    <button id="modeToggleBtn" class="btn btn-outline" onclick="togglePrintA4Mode()">
+                        <span>🖨️</span>
+                        <span id="modeToggleText">โหมดพิมพ์ A4 / Light Mode</span>
+                    </button>
+                    <button class="btn btn-emerald" onclick="downloadStandaloneHTML()">
+                        <span>⬇️</span>
+                        <span>ดาวน์โหลดไฟล์ .html</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Navigation Tabs -->
+            <nav class="tabs-nav no-print" role="tablist">
+                <button class="tab-btn active" id="tabBtn-1" onclick="openTab(1)">1. คู่มือสรุปเนื้อหาฉบับสมบูรณ์</button>
+                <button class="tab-btn" id="tabBtn-2" onclick="openTab(2)">2. แบบทดสอบรวม 40 ข้อ (ชุดเดียวจบ)</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- =====================================================================
+             TAB 1: COMPLETE STUDY GUIDE
+             ===================================================================== -->
+        <section id="tabPanel-1" class="tab-panel active">
+            
+            <!-- 1. Structure Comparison -->
+            <div class="card">
+                <div class="section-header">
+                    <div class="section-num">1</div>
+                    <h2 class="section-title">ตารางเปรียบเทียบโครงสร้างประโยค (Structure Comparison)</h2>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 18%;">ชนิดประโยค</th>
+                                <th style="width: 41%;"><span class="en txt-amber">Past Simple</span> (อดีตธรรมดา / เหตุการณ์สั้น)</th>
+                                <th style="width: 41%;"><span class="en txt-cyan">Past Continuous</span> (อดีตกำลังทำ / ต่อเนื่อง)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>บอกเล่า (+)</strong></td>
+                                <td>
+                                    <div class="en txt-amber">S + V.2</div>
+                                    <div class="en txt-muted">Ex. I walked / She went / They played</div>
+                                </td>
+                                <td>
+                                    <div class="en txt-cyan">S + was / were + V.ing</div>
+                                    <div class="en txt-muted">Ex. I was walking / They were playing</div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>ปฏิเสธ (-)</strong></td>
+                                <td>
+                                    <div class="en txt-amber">S + didn't + V.1 <span style="font-weight:400; font-family:var(--font-th);">(กริยาไม่ผัน)</span></div>
+                                    <div class="en txt-muted">Ex. I didn't walk / She didn't go</div>
+                                </td>
+                                <td>
+                                    <div class="en txt-cyan">S + wasn't / weren't + V.ing</div>
+                                    <div class="en txt-muted">Ex. I wasn't walking / They weren't playing</div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>คำถาม (?)</strong></td>
+                                <td>
+                                    <div class="en txt-amber">Did + S + V.1 <span style="font-weight:400; font-family:var(--font-th);">(กริยาไม่ผัน)</span>?</div>
+                                    <div class="en txt-muted">Ex. Did you walk? / Did she go?</div>
+                                </td>
+                                <td>
+                                    <div class="en txt-cyan">Was / Were + S + V.ing?</div>
+                                    <div class="en txt-muted">Ex. Was she walking? / Were they playing?</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="grid-2" style="margin-top: 14px;">
+                    <div class="sub-box">
+                        <span class="badge badge-cyan en">was / wasn't</span>
+                        <p style="margin-top: 6px; font-size: 0.92rem;">ใช้กับประธาน <strong>เอกพจน์ (Singular)</strong>: <span class="en"><strong>I, He, She, It</strong></span> และชื่อคน/สัตว์/สิ่งของ 1 อย่าง (เช่น <span class="en">My father, Sue, the plane</span>)</p>
+                    </div>
+                    <div class="sub-box">
+                        <span class="badge badge-amber en">were / weren't</span>
+                        <p style="margin-top: 6px; font-size: 0.92rem;">ใช้กับประธาน <strong>พหูพจน์ (Plural)</strong>: <span class="en"><strong>You, We, They</strong></span> และคน/สิ่งของตั้งแต่ 2 อย่างขึ้นไป (เช่น <span class="en">two boys, the students</span>)</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Standalone Usage & Storytelling -->
+            <div class="card">
+                <div class="section-header">
+                    <div class="section-num">2</div>
+                    <h2 class="section-title">การใช้เดี่ยว ๆ (Standalone Usage) และบทบาทในการเล่าเรื่อง</h2>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 22%;">ประเด็นเปรียบเทียบ</th>
+                                <th style="width: 39%;"><span class="en txt-amber">Past Simple</span></th>
+                                <th style="width: 39%;"><span class="en txt-cyan">Past Continuous</span></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>คำบอกเวลา<br>(Time Markers)</strong></td>
+                                <td>
+                                    <span class="en"><strong>yesterday, last night / week / year, ... ago, in 2020, when I was young</strong></span><br>
+                                    <span class="txt-muted">เน้นจุดเวลาที่เหตุการณ์เกิดขึ้นและจบลงแล้ว</span>
+                                </td>
+                                <td>
+                                    <span class="en"><strong>at 8 PM yesterday, at this time last week, all morning / all day yesterday</strong></span><br>
+                                    <span class="txt-muted">เน้นว่า ณ เวลานั้นกำลังทำสิ่งนั้นค้างอยู่</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>นิสัย/กิจวัตรในอดีต<br>(Past Habits)</strong></td>
+                                <td>
+                                    ✅ <strong>ใช้ได้</strong> (ทำเป็นประจำในอดีต แต่ปัจจุบันเลิกทำแล้ว)<br>
+                                    <span class="en txt-muted">Ex. He <strong>played</strong> football every day when he was in M.1.</span>
+                                </td>
+                                <td>
+                                    ❌ <strong>ไม่ใช้</strong> เล่ากิจวัตรปกติในอดีต<br>
+                                    <span class="txt-muted">(ยกเว้นใช้คู่กับ <em>always</em> เพื่อบ่นนิสัยที่ทำซ้ำซากน่ารำคาญ)</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>การเล่าเรื่อง<br>(Storytelling)</strong></td>
+                                <td>
+                                    <strong>เส้นเรื่องหลัก (Main Events)</strong><br>
+                                    ใช้เดินเรื่องไปข้างหน้าทีละเหตุการณ์ว่าเกิดอะไรขึ้นบ้าง
+                                </td>
+                                <td>
+                                    <strong>ฉากหลัง / บรรยากาศ (Background Scene)</strong><br>
+                                    <span class="en txt-muted">Ex. The sun <strong>was shining</strong> and birds <strong>were singing</strong>...</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 3. 3 Key Scenarios with SVG Diagrams -->
+            <div class="card">
+                <div class="section-header">
+                    <div class="section-num">3</div>
+                    <h2 class="section-title">3 สถานการณ์หลักที่ออกสอบบ่อยที่สุด (พร้อมภาพเส้นเวลา)</h2>
+                </div>
+
+                <div class="grid-3">
+                    <!-- Scenario 1 -->
+                    <div class="sub-box">
+                        <span class="badge badge-amber">พบบ่อยอันดับ 1</span>
+                        <h3 style="margin-top: 8px; font-size: 1.02rem;">1. เหตุการณ์แทรก (Interrupted Action)</h3>
+                        <p style="font-size: 0.88rem; color: var(--text-secondary); margin-top: 4px;">
+                            • ทำค้างอยู่ก่อน (ยาวนาน) = <span class="en txt-cyan">Past Cont.</span><br>
+                            • เกิดสั้น ๆ แทรกเข้ามา = <span class="en txt-amber">Past Simple</span>
+                        </p>
+                        <svg viewBox="0 0 240 58" style="width:100%; height:58px; margin: 10px 0; background: var(--bg-card); border-radius: 8px; border: 1px solid var(--border-color);">
+                            <line x1="10" y1="42" x2="230" y2="42" stroke="#64748b" stroke-width="1.5" stroke-dasharray="3,3"/>
+                            <path d="M 20 24 Q 35 14, 50 24 T 80 24 T 110 24 T 140 24 T 170 24" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/>
+                            <text x="20" y="12" fill="#38bdf8" font-size="9" font-weight="bold">was washing (ทำค้างอยู่)</text>
+                            <circle cx="135" cy="42" r="5" fill="#fbbf24"/>
+                            <line x1="135" y1="24" x2="135" y2="42" stroke="#fbbf24" stroke-width="2"/>
+                            <text x="144" y="53" fill="#fbbf24" font-size="9" font-weight="bold">rang (แทรก)</text>
+                        </svg>
+                        <div class="en" style="font-size: 0.88rem;">
+                            Sue <span class="txt-cyan">was washing</span> the dishes when the phone <span class="txt-amber">rang</span>.
+                        </div>
+                    </div>
+
+                    <!-- Scenario 2 -->
+                    <div class="sub-box">
+                        <span class="badge badge-cyan">ทำคู่ขนาน</span>
+                        <h3 style="margin-top: 8px; font-size: 1.02rem;">2. ทำพร้อมกัน 2 อย่าง (Parallel Actions)</h3>
+                        <p style="font-size: 0.88rem; color: var(--text-secondary); margin-top: 4px;">
+                            ต่างคนต่างกำลังทำกิจกรรมของตัวเองในช่วงเวลาเดียวกัน ใช้ <span class="en txt-cyan">Past Continuous</span> ทั้ง 2 ประโยค
+                        </p>
+                        <svg viewBox="0 0 240 58" style="width:100%; height:58px; margin: 10px 0; background: var(--bg-card); border-radius: 8px; border: 1px solid var(--border-color);">
+                            <path d="M 20 18 Q 35 10, 50 18 T 80 18 T 110 18 T 140 18 T 170 18 T 200 18" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+                            <text x="20" y="10" fill="#38bdf8" font-size="8.5" font-weight="bold">Mom was cooking</text>
+                            <path d="M 20 44 Q 35 36, 50 44 T 80 44 T 110 44 T 140 44 T 170 44 T 200 44" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+                            <text x="20" y="55" fill="#38bdf8" font-size="8.5" font-weight="bold">Dad was reading</text>
+                        </svg>
+                        <div class="en" style="font-size: 0.88rem;">
+                            While Mom <span class="txt-cyan">was cooking</span>, Dad <span class="txt-cyan">was reading</span>.
+                        </div>
+                    </div>
+
+                    <!-- Scenario 3 -->
+                    <div class="sub-box">
+                        <span class="badge badge-amber">เรียงลำดับ</span>
+                        <h3 style="margin-top: 8px; font-size: 1.02rem;">3. เกิดเรียงตามลำดับ (Sequential 1→2)</h3>
+                        <p style="font-size: 0.88rem; color: var(--text-secondary); margin-top: 4px;">
+                            ทำสิ่งแรกเสร็จแล้วทำสิ่งต่อไปทันที ไม่ได้ทำค้างไว้ ใช้ <span class="en txt-amber">Past Simple (V.2)</span> ทั้งหมด
+                        </p>
+                        <svg viewBox="0 0 240 58" style="width:100%; height:58px; margin: 10px 0; background: var(--bg-card); border-radius: 8px; border: 1px solid var(--border-color);">
+                            <line x1="20" y1="34" x2="220" y2="34" stroke="#64748b" stroke-width="2"/>
+                            <circle cx="65" cy="34" r="6" fill="#fbbf24"/>
+                            <text x="42" y="18" fill="#fbbf24" font-size="9" font-weight="bold">1. got out</text>
+                            <line x1="82" y1="34" x2="145" y2="34" stroke="#fbbf24" stroke-width="2"/>
+                            <polygon points="145,30 153,34 145,38" fill="#fbbf24"/>
+                            <circle cx="170" cy="34" r="6" fill="#fbbf24"/>
+                            <text x="152" y="18" fill="#fbbf24" font-size="9" font-weight="bold">2. went</text>
+                        </svg>
+                        <div class="en" style="font-size: 0.88rem;">
+                            Tony <span class="txt-amber">got</span> out of bed and <span class="txt-amber">went</span> to the bathroom.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. Signal Words, Comma Rules & Wh-Questions -->
+            <div class="grid-2">
+                <div class="card">
+                    <div class="section-header">
+                        <div class="section-num">4</div>
+                        <h2 class="section-title">คำเชื่อม <span class="en">when / while / as</span> และกฎจุลภาค ( , )</h2>
+                    </div>
+                    <div class="sub-box" style="margin-bottom: 12px;">
+                        <p><strong class="en txt-cyan">WHILE / AS</strong> (ในขณะที่ / ระหว่างที่) 👉 ตามหลังด้วย <strong class="en txt-cyan">Past Continuous</strong> เสมอ</p>
+                        <p style="margin-top: 6px;"><strong class="en txt-amber">WHEN</strong> (เมื่อ / ตอนที่) 👉 มักตามหลังด้วย <strong class="en txt-amber">Past Simple (V.2)</strong></p>
+                    </div>
+                    <div class="sub-box" style="font-size: 0.9rem;">
+                        <p><strong>📌 กฎการวางเครื่องหมาย Comma ( , ) ในพาร์ทเขียน:</strong></p>
+                        <ul style="margin-left: 18px; margin-top: 6px;">
+                            <li><strong>วางคำเชื่อมไว้หน้าประโยค (ต้องมี <span class="txt-rose">,</span> คั่นกลาง):</strong><br>
+                            <span class="en"><strong>While</strong> I was sleeping<strong>,</strong> the phone rang.</span></li>
+                            <li style="margin-top: 6px;"><strong>วางคำเชื่อมไว้กลางประโยค (ไม่ต้องมี <span class="txt-rose">,</span> คั่น):</strong><br>
+                            <span class="en">I was sleeping <strong>when</strong> the phone rang.</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="section-header">
+                        <div class="section-num">5</div>
+                        <h2 class="section-title">การตั้งคำถาม <span class="en">Wh-Questions</span> (จุดตายพาร์ทเขียน)</h2>
+                    </div>
+                    <div class="sub-box" style="margin-bottom: 12px;">
+                        <span class="badge badge-cyan">ถามสิ่งที่กำลังทำค้างอยู่</span>
+                        <p class="en" style="margin-top: 6px; font-weight: 700;">Wh-word + was / were + S + V.ing ...?</p>
+                        <p class="en txt-muted" style="margin-top: 4px;">Q: What <span class="txt-cyan">were</span> they <span class="txt-cyan">doing</span> when it started to rain?<br>A: They <span class="txt-cyan">were playing</span> basketball.</p>
+                    </div>
+                    <div class="sub-box">
+                        <span class="badge badge-amber">ถามสิ่งที่ทำลงไปหลังจากนั้น</span>
+                        <p class="en" style="margin-top: 6px; font-weight: 700;">Wh-word + did + S + V.1 (ไม่ผัน) ...?</p>
+                        <p class="en txt-muted" style="margin-top: 4px;">Q: What <span class="txt-amber">did</span> they <span class="txt-amber">do</span> when it started to rain?<br>⚠️ ห้ามเขียน <span class="txt-rose" style="text-decoration: line-through;">What did they did</span> เด็ดขาด!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. Spelling Rules, Stative Verbs & Irregular Verbs -->
+            <div class="card">
+                <div class="section-header">
+                    <div class="section-num">6</div>
+                    <h2 class="section-title">กฎการสะกดคำ, กริยาต้องห้าม (Stative Verbs) และตารางกริยา 3 ช่อง</h2>
+                </div>
+
+                <div class="grid-2" style="margin-bottom: 16px;">
+                    <div class="sub-box" style="font-size: 0.9rem;">
+                        <h3 style="font-size: 1rem; margin-bottom: 8px;" class="txt-amber">✍️ กฎการเติม <span class="en">-ed</span> และ <span class="en">-ing</span></h3>
+                        <ul style="margin-left: 18px;">
+                            <li><strong>ลงท้าย <span class="en">e</span>:</strong> เติม <span class="en">d</span> ได้เลย (<span class="en">arrive → arrived</span>) / ตัด <span class="en">e</span> ทิ้งก่อนเติม <span class="en">-ing</span> (<span class="en">cycle → cycling, take → taking</span>)</li>
+                            <li style="margin-top: 5px;"><strong>ลงท้าย <span class="en">y</span>:</strong> หน้า <span class="en">y</span> เป็นพยัญชนะ เปลี่ยน <span class="en">y→i</span> เติม <span class="en">ed</span> (<span class="en">cry → cried</span>) / หน้า <span class="en">y</span> เป็นสระ เติม <span class="en">ed</span> เลย (<span class="en">play → played</span>)</li>
+                            <li style="margin-top: 5px;"><strong>สระสั้น 1 + สะกด 1:</strong> เบิ้ลตัวสะกด (<span class="en">drop → dropped, slip → slipped, run → running</span>) <em>*ยกเว้นลงท้าย w, x, y ไม่เบิ้ล</em></li>
+                        </ul>
+                    </div>
+
+                    <div class="sub-box" style="font-size: 0.9rem;">
+                        <h3 style="font-size: 1rem; margin-bottom: 8px;" class="txt-rose">🚫 กริยาต้องห้าม 4 หมวด (Stative Verbs)</h3>
+                        <p class="txt-muted" style="margin-bottom: 6px;">กริยาบอกสภาพ/ความรู้สึก ไม่นิยมเติม <span class="en">-ing</span> ให้ใช้ <span class="en">Past Simple</span> แทน:</p>
+                        <ul style="margin-left: 18px;">
+                            <li><strong>ความรู้สึก/อารมณ์:</strong> <span class="en">love, like, hate, want, need, prefer</span></li>
+                            <li><strong>ความคิด/ความเข้าใจ:</strong> <span class="en">know, understand, believe, remember, forget</span></li>
+                            <li><strong>ประสาทสัมผัส:</strong> <span class="en">see, hear, smell, taste</span> (เช่น <span class="en">I <strong>heard</strong> the doorbell.</span>)</li>
+                            <li><strong>ความเป็นเจ้าของ:</strong> <span class="en">have (มี), own, belong</span> <em>(*ถ้า <span class="en">have a bath/lunch</span> แปลว่าอาบน้ำ/กินข้าว เติม <span class="en">-ing</span> ได้)</em></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3 style="font-size: 1rem; margin-bottom: 10px;">📖 ตารางกริยาเปลี่ยนรูป (Irregular Verbs) ที่ออกในแบบฝึกหัดทั้งหมด</h3>
+                <div class="table-wrap">
+                    <table class="en">
+                        <thead>
+                            <tr>
+                                <th>V.1 (ปกติ)</th>
+                                <th>V.2 (อดีต)</th>
+                                <th style="font-family: var(--font-th);">ความหมาย</th>
+                                <th>V.1 (ปกติ)</th>
+                                <th>V.2 (อดีต)</th>
+                                <th style="font-family: var(--font-th);">ความหมาย</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>fly</td><td class="txt-amber">flew</td><td style="font-family: var(--font-th);">บิน</td><td>come</td><td class="txt-amber">came</td><td style="font-family: var(--font-th);">มา</td></tr>
+                            <tr><td>catch</td><td class="txt-amber">caught</td><td style="font-family: var(--font-th);">จับ / ติดไฟ (catch fire)</td><td>see</td><td class="txt-amber">saw</td><td style="font-family: var(--font-th);">เห็น</td></tr>
+                            <tr><td>ring</td><td class="txt-amber">rang</td><td style="font-family: var(--font-th);">ดัง (โทรศัพท์/กริ่ง)</td><td>get</td><td class="txt-amber">got</td><td style="font-family: var(--font-th);">ได้รับ / ลุกขึ้น</td></tr>
+                            <tr><td>bite</td><td class="txt-amber">bit</td><td style="font-family: var(--font-th);">กัด</td><td>go</td><td class="txt-amber">went</td><td style="font-family: var(--font-th);">ไป</td></tr>
+                            <tr><td>fall</td><td class="txt-amber">fell</td><td style="font-family: var(--font-th);">ล้ม / ตก</td><td>drink</td><td class="txt-amber">drank</td><td style="font-family: var(--font-th);">ดื่ม</td></tr>
+                            <tr><td>steal</td><td class="txt-amber">stole</td><td style="font-family: var(--font-th);">ขโมย</td><td>hear</td><td class="txt-amber">heard</td><td style="font-family: var(--font-th);">ได้ยิน</td></tr>
+                            <tr><td>break</td><td class="txt-amber">broke</td><td style="font-family: var(--font-th);">ทำแตก / หัก</td><td>take</td><td class="txt-amber">took</td><td style="font-family: var(--font-th);">หยิบไป / เอาไป</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             TAB 2: EXERCISE 1 - MULTIPLE CHOICE (10 ITEMS)
+             ===================================================================== -->
+        <section id="tabPanel-2" class="tab-panel print-page-break">
+            <div class="card">
+                <div class="quiz-header-bar">
+                    <div>
+                        <h2 class="section-title">แบบทดสอบรวม: Past Simple vs. Past Continuous (40 ข้อ)</h2>
+                        <p class="txt-muted">รวบครบทุกแนวในชุดเดียว (เหตุการณ์แทรก when/while • ทำพร้อมกัน • เรียงตามลำดับ • ปฏิเสธ/คำถาม • กริยา 3 ช่อง &amp; Stative Verbs)</p>
+                    </div>
+                    <div id="scorePill-1" class="score-pill hidden">คะแนน: <span id="scoreVal-1">0</span> / 40</div>
+                </div>
+
+                <div id="quiz40Container"></div>
+
+                <div class="action-bar no-print">
+                    <button class="btn btn-primary" onclick="checkQuiz40()">✅ ตรวจคำตอบทั้งหมด (40 ข้อ)</button>
+                    <button class="btn btn-emerald" onclick="revealQuiz40()">👁️ แสดงเฉลยทั้งหมด</button>
+                    <button class="btn btn-outline" onclick="resetQuiz40()">🔄 รีเซ็ตทำใหม่</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <div id="toastMsg"></div>
+
+    <script>
+        const quiz40Data = [
+  {
+    "id": 1,
+    "q": "The plane __________ to Paris when it crashed.",
+    "opts": [
+      "was flying",
+      "flew",
+      "were flying",
+      "flies"
+    ],
+    "ans": 0,
+    "exp": "เครื่องบินกำลังบินอยู่ (เหตุการณ์ยาว = Past Continuous: was flying) แล้วเครื่องบินตกแทรกเข้ามา"
+  },
+  {
+    "id": 2,
+    "q": "The students __________ for the bus when it started to rain.",
+    "opts": [
+      "waited",
+      "was waiting",
+      "were waiting",
+      "wait"
+    ],
+    "ans": 2,
+    "exp": "ประธานพหูพจน์ (The students) กำลังยืนรออยู่ตอนฝนเริ่มตก → were waiting"
+  },
+  {
+    "id": 3,
+    "q": "We were crossing the road when the traffic lights __________ red.",
+    "opts": [
+      "were turning",
+      "turned",
+      "was turning",
+      "turn"
+    ],
+    "ans": 1,
+    "exp": "เหตุการณ์สั้นที่เกิดแทรกหลัง when ใช้ Past Simple → turned"
+  },
+  {
+    "id": 4,
+    "q": "When their mother called, the children __________ video games.",
+    "opts": [
+      "played",
+      "was playing",
+      "were playing",
+      "play"
+    ],
+    "ans": 2,
+    "exp": "เด็กๆ (พหูพจน์) กำลังเล่นเกมอยู่ก่อนแล้วตอนแม่โทรมา → were playing"
+  },
+  {
+    "id": 5,
+    "q": "Sue __________ the dishes when the phone rang.",
+    "opts": [
+      "washed",
+      "was washing",
+      "were washing",
+      "washes"
+    ],
+    "ans": 1,
+    "exp": "ซูกำลังล้างจานอยู่ตอนโทรศัพท์ดัง → was washing"
+  },
+  {
+    "id": 6,
+    "q": "My father __________ lunch when I got home.",
+    "opts": [
+      "were cooking",
+      "cooked",
+      "was cooking",
+      "cooks"
+    ],
+    "ans": 2,
+    "exp": "My father เป็นเอกพจน์ กำลังทำอาหารอยู่ตอนฉันกลับถึงบ้าน → was cooking"
+  },
+  {
+    "id": 7,
+    "q": "Jim __________ his leg while he was playing golf.",
+    "opts": [
+      "broke",
+      "was breaking",
+      "were breaking",
+      "breaks"
+    ],
+    "ans": 0,
+    "exp": "ขาหักเป็นเหตุการณ์สั้นที่เกิดแทรกขณะกำลังเล่นกอล์ฟ → Past Simple: broke"
+  },
+  {
+    "id": 8,
+    "q": "My little brother was jumping on the bed when Mom __________ into the room.",
+    "opts": [
+      "was walking",
+      "walked",
+      "were walking",
+      "walks"
+    ],
+    "ans": 1,
+    "exp": "แม่เดินเข้ามาแทรกหลัง when ใช้ Past Simple → walked"
+  },
+  {
+    "id": 9,
+    "q": "Someone __________ Peter's bag while he was making a phone call.",
+    "opts": [
+      "was taking",
+      "were taking",
+      "took",
+      "takes"
+    ],
+    "ans": 2,
+    "exp": "เหตุการณ์สั้นที่เกิดแทรกระหว่างคุยโทรศัพท์ → Past Simple: took"
+  },
+  {
+    "id": 10,
+    "q": "When I __________ home, I went straight into the kitchen.",
+    "opts": [
+      "was arriving",
+      "arrived",
+      "were arriving",
+      "arrive"
+    ],
+    "ans": 1,
+    "exp": "เหตุการณ์เกิดเรียงตามลำดับ (1 → 2) ใช้ Past Simple ทั้งคู่ → arrived"
+  },
+  {
+    "id": 11,
+    "q": "When the teacher __________ into the classroom, the boys were playing football.",
+    "opts": [
+      "came",
+      "was coming",
+      "were coming",
+      "comes"
+    ],
+    "ans": 0,
+    "exp": "ครูเดินเข้ามาแทรกหลัง when → Past Simple: came"
+  },
+  {
+    "id": 12,
+    "q": "Peter __________ on the TV, but nothing happened.",
+    "opts": [
+      "was turning",
+      "turned",
+      "were turning",
+      "turns"
+    ],
+    "ans": 1,
+    "exp": "เกิดเรียงตามลำดับ: เปิดทีวีแล้วไม่มีอะไรเกิดขึ้น ใช้ Past Simple → turned"
+  },
+  {
+    "id": 13,
+    "q": "While Helen __________ to school, she saw the old man again.",
+    "opts": [
+      "walked",
+      "were walking",
+      "was walking",
+      "walks"
+    ],
+    "ans": 2,
+    "exp": "หลัง While ตามด้วยเหตุการณ์กำลังดำเนินอยู่ (Helen เอกพจน์) → was walking"
+  },
+  {
+    "id": 14,
+    "q": "While we were running in the park, Mary __________ over.",
+    "opts": [
+      "fell",
+      "was falling",
+      "were falling",
+      "falls"
+    ],
+    "ans": 0,
+    "exp": "หกล้มเป็นเหตุการณ์สั้นที่เกิดแทรก → Past Simple ของ fall คือ fell"
+  },
+  {
+    "id": 15,
+    "q": "At 7 o'clock yesterday, Tony __________ out of bed and went to the bathroom.",
+    "opts": [
+      "was getting",
+      "got",
+      "were getting",
+      "gets"
+    ],
+    "ans": 1,
+    "exp": "เกิดต่อเนื่องตามลำดับ (ลุกจากเตียง → เข้าห้องน้ำ) ใช้ Past Simple → got"
+  },
+  {
+    "id": 16,
+    "q": "Kate __________ milk when she accidentally dropped the glass.",
+    "opts": [
+      "drank",
+      "were drinking",
+      "was drinking",
+      "drinks"
+    ],
+    "ans": 2,
+    "exp": "กำลังดื่มนมอยู่แล้วทำแก้วตกแทรก → was drinking"
+  },
+  {
+    "id": 17,
+    "q": "While I __________ to music, I heard the doorbell.",
+    "opts": [
+      "listened",
+      "was listening",
+      "were listening",
+      "listen"
+    ],
+    "ans": 1,
+    "exp": "หลัง While + I ใช้ Past Continuous → was listening"
+  },
+  {
+    "id": 18,
+    "q": "Ben was doing his English homework when his computer __________ fire.",
+    "opts": [
+      "caught",
+      "was catching",
+      "catched",
+      "catches"
+    ],
+    "ans": 0,
+    "exp": "กริยาช่อง 2 ของ catch คือ caught (เหตุการณ์แทรกหลัง when)"
+  },
+  {
+    "id": 19,
+    "q": "They __________ when the baby started crying; they were reading books.",
+    "opts": [
+      "wasn't sleeping",
+      "weren't sleeping",
+      "didn't slept",
+      "not sleeping"
+    ],
+    "ans": 1,
+    "exp": "They เป็นพหูพจน์ รูปปฏิเสธ Past Continuous คือ weren't sleeping"
+  },
+  {
+    "id": 20,
+    "q": "She __________ with her dog when she decided to buy a new hat; she was looking in a shop window.",
+    "opts": [
+      "weren't playing",
+      "didn't playing",
+      "wasn't playing",
+      "not playing"
+    ],
+    "ans": 2,
+    "exp": "She เป็นเอกพจน์ รูปปฏิเสธ Past Continuous คือ wasn't playing"
+  },
+  {
+    "id": 21,
+    "q": "What __________ you doing at 8 p.m. last night?",
+    "opts": [
+      "was",
+      "were",
+      "did",
+      "are"
+    ],
+    "ans": 1,
+    "exp": "คำถาม Past Continuous กับประธาน you ใช้ Were → What were you doing...?"
+  },
+  {
+    "id": 22,
+    "q": "What __________ he do when the policeman arrived?",
+    "opts": [
+      "was",
+      "were",
+      "did",
+      "does"
+    ],
+    "ans": 2,
+    "exp": "กริยาหลักเป็น V.1 (do) ในอดีต คำถาม Past Simple ใช้ did"
+  },
+  {
+    "id": 23,
+    "q": "While I was studying, my sister __________ dinner in the kitchen.",
+    "opts": [
+      "cooked",
+      "was cooking",
+      "were cooking",
+      "cooks"
+    ],
+    "ans": 1,
+    "exp": "2 เหตุการณ์กำลังทำพร้อมกันในอดีต ใช้ Past Continuous ทั้ง 2 ฝั่ง → was cooking"
+  },
+  {
+    "id": 24,
+    "q": "Did you __________ the soccer match on TV last night?",
+    "opts": [
+      "watched",
+      "watching",
+      "watch",
+      "watches"
+    ],
+    "ans": 2,
+    "exp": "หลัง Did กริยาต้องกลับเป็นรูปเดิม (V.1) → watch"
+  },
+  {
+    "id": 25,
+    "q": "He didn't __________ an accident while he was cycling.",
+    "opts": [
+      "had",
+      "have",
+      "having",
+      "has"
+    ],
+    "ans": 1,
+    "exp": "หลัง didn't กริยาต้องเป็น V.1 เสมอ → have"
+  },
+  {
+    "id": 26,
+    "q": "She __________ a bath when the telephone rang.",
+    "opts": [
+      "was having",
+      "had",
+      "were having",
+      "has"
+    ],
+    "ans": 0,
+    "exp": "have a bath แปลว่า อาบน้ำ (เป็นกิจกรรม เติม -ing ได้) → was having"
+  },
+  {
+    "id": 27,
+    "q": "While Tom was cycling down the hill, his bike __________ on a banana peel.",
+    "opts": [
+      "was slipping",
+      "slipped",
+      "sliped",
+      "slips"
+    ],
+    "ans": 1,
+    "exp": "เหตุการณ์แทรกใช้ Past Simple และ slip (สระสั้น 1 ตัวสะกด 1) ต้องเบิ้ล p → slipped"
+  },
+  {
+    "id": 28,
+    "q": "I __________ the answer immediately during the quiz yesterday.",
+    "opts": [
+      "was knowing",
+      "knew",
+      "were knowing",
+      "knowed"
+    ],
+    "ans": 1,
+    "exp": "know เป็น Stative Verb (ห้ามเติม -ing) และ V.2 ของ know คือ knew"
+  },
+  {
+    "id": 29,
+    "q": "At 9 a.m. yesterday, my parents __________ to Chiang Mai.",
+    "opts": [
+      "drove",
+      "was driving",
+      "were driving",
+      "drive"
+    ],
+    "ans": 2,
+    "exp": "ระบุเวลาเฉพาะเจาะจงในอดีต (At 9 a.m. yesterday) + ประธานพหูพจน์ → were driving"
+  },
+  {
+    "id": 30,
+    "q": "While the birds __________, we were having breakfast on the balcony.",
+    "opts": [
+      "sang",
+      "was singing",
+      "were singing",
+      "sing"
+    ],
+    "ans": 2,
+    "exp": "เหตุการณ์เกิดพร้อมกันในอดีต + the birds พหูพจน์ → were singing"
+  },
+  {
+    "id": 31,
+    "q": "My aunt __________ a new camera two days ago.",
+    "opts": [
+      "was buying",
+      "bought",
+      "buyed",
+      "buys"
+    ],
+    "ans": 1,
+    "exp": "มีคำบอกเวลาอดีตจบแล้ว (two days ago) ใช้ Past Simple → V.2 ของ buy คือ bought"
+  },
+  {
+    "id": 32,
+    "q": "The lights suddenly __________ out while we were watching a horror movie.",
+    "opts": [
+      "went",
+      "were going",
+      "was going",
+      "go"
+    ],
+    "ans": 0,
+    "exp": "ไฟดับกะทันหัน (suddenly) แทรกเข้ามา ใช้ Past Simple → went"
+  },
+  {
+    "id": 33,
+    "q": "__________ it raining when you left the office?",
+    "opts": [
+      "Did",
+      "Were",
+      "Was",
+      "Is"
+    ],
+    "ans": 2,
+    "exp": "มี raining (V.ing) และประธาน it (เอกพจน์) → ใช้ Was"
+  },
+  {
+    "id": 34,
+    "q": "I __________ to buy that blue jacket, but it was too expensive.",
+    "opts": [
+      "was wanting",
+      "wanted",
+      "were wanting",
+      "want"
+    ],
+    "ans": 1,
+    "exp": "want เป็น Stative Verb (แสดงความต้องการ ห้ามใช้ -ing) → Past Simple: wanted"
+  },
+  {
+    "id": 35,
+    "q": "He __________ an email when his laptop suddenly froze.",
+    "opts": [
+      "wrote",
+      "were writing",
+      "was writing",
+      "writes"
+    ],
+    "ans": 2,
+    "exp": "กำลังพิมพ์อีเมลอยู่ตอนคอมค้าง (write ตัด e เติม ing) → was writing"
+  },
+  {
+    "id": 36,
+    "q": "We __________ in the lake when we saw a giant frog.",
+    "opts": [
+      "swam",
+      "was swimming",
+      "were swimming",
+      "swim"
+    ],
+    "ans": 2,
+    "exp": "กำลังว่ายน้ำอยู่ตอนเห็นกบยักษ์ (swim เบิ้ล m เติม ing) → were swimming"
+  },
+  {
+    "id": 37,
+    "q": "First, she packed her suitcase, and then she __________ a taxi to the airport.",
+    "opts": [
+      "was calling",
+      "called",
+      "were calling",
+      "calls"
+    ],
+    "ans": 1,
+    "exp": "เหตุการณ์เรียงลำดับ (First ... and then ...) ใช้ Past Simple → called"
+  },
+  {
+    "id": 38,
+    "q": "They __________ attention when the teacher explained the rules.",
+    "opts": [
+      "wasn't paying",
+      "weren't paying",
+      "didn't paying",
+      "not paid"
+    ],
+    "ans": 1,
+    "exp": "They (พหูพจน์) ปฏิเสธ Past Continuous → weren't paying"
+  },
+  {
+    "id": 39,
+    "q": "While I was looking for my keys, I __________ an old photo under the sofa.",
+    "opts": [
+      "found",
+      "was finding",
+      "were finding",
+      "finded"
+    ],
+    "ans": 0,
+    "exp": "เจอรูปเก่าเป็นเหตุการณ์แทรกสั้นๆ → Past Simple ของ find คือ found"
+  },
+  {
+    "id": 40,
+    "q": "Everybody __________ when the fire alarm went off at midnight.",
+    "opts": [
+      "were sleeping",
+      "slept",
+      "was sleeping",
+      "sleeps"
+    ],
+    "ans": 2,
+    "exp": "Everybody ถือเป็นประธานเอกพจน์เสมอ! กำลังหลับอยู่ตอนสัญญาณไฟดัง → was sleeping"
+  }
+];
+        let userAnswers = {};
+
+        function openTab(num) {
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            const panel = document.getElementById('tabPanel-' + num);
+            const btn = document.getElementById('tabBtn-' + num);
+            if (panel) panel.classList.add('active');
+            if (btn) btn.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function togglePrintA4Mode() {
+            document.body.classList.toggle('light-mode');
+            const isLight = document.body.classList.contains('light-mode');
+            document.getElementById('modeToggleText').textContent = isLight ? '🌿 กลับธีมถนอมสายตา' : '🖨️ โหมดพิมพ์ A4 / Light Mode';
+        }
+
+        function downloadStandaloneHTML() {
+            const blob = new Blob(['<!DOCTYPE html>\n' + document.documentElement.outerHTML], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'past-simple-vs-continuous-40-items.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function renderQuiz40() {
+            const container = document.getElementById('quiz40Container');
+            container.innerHTML = '';
+            const letters = ['A', 'B', 'C', 'D'];
+            quiz40Data.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'q-item';
+                div.id = 'q40-box-' + item.id;
+                const optsHtml = item.opts.map((opt, idx) =>
+                    `<button type="button" class="choice-btn en" id="q40-${item.id}-${idx}" onclick="pickAnswer(${item.id}, ${idx})">${letters[idx]}. ${opt}</button>`
+                ).join('');
+                div.innerHTML = `
+                    <p class="en" style="font-weight: 700; margin-bottom: 10px;">${item.id}. ${item.q}</p>
+                    <div class="choice-group" style="display:flex; flex-wrap:wrap; gap:8px;">${optsHtml}</div>
+                    <div id="q40-fb-${item.id}" class="feedback-box hidden"></div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function pickAnswer(id, optIdx) {
+            userAnswers[id] = optIdx;
+            for (let i = 0; i < 4; i++) {
+                const btn = document.getElementById(`q40-${id}-${i}`);
+                if (btn) btn.classList.toggle('selected', i === optIdx);
+            }
+        }
+
+        function checkQuiz40() {
+            let score = 0;
+            const letters = ['A', 'B', 'C', 'D'];
+            quiz40Data.forEach(item => {
+                const box = document.getElementById('q40-box-' + item.id);
+                const fb = document.getElementById('q40-fb-' + item.id);
+                const picked = userAnswers[item.id];
+                box.classList.remove('correct', 'wrong');
+                fb.classList.remove('hidden', 'fb-ok', 'fb-err');
+
+                if (picked === item.ans) {
+                    score++;
+                    box.classList.add('correct');
+                    fb.classList.add('fb-ok');
+                    fb.innerHTML = `✅ <strong>ถูกต้อง!</strong> (${letters[item.ans]}. ${item.opts[item.ans]}) — ${item.exp}`;
+                } else {
+                    box.classList.add('wrong');
+                    fb.classList.add('fb-err');
+                    const pickedStr = picked !== undefined ? `${letters[picked]}. ${item.opts[picked]}` : 'ไม่ได้เลือก';
+                    fb.innerHTML = `❌ <strong>เฉลย: ${letters[item.ans]}. ${item.opts[item.ans]}</strong> (คุณเลือก: ${pickedStr})<br>💡 ${item.exp}`;
+                }
+            });
+            document.getElementById('scoreVal-1').textContent = score;
+            document.getElementById('scorePill-1').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function revealQuiz40() {
+            quiz40Data.forEach(item => pickAnswer(item.id, item.ans));
+            checkQuiz40();
+        }
+
+        function resetQuiz40() {
+            userAnswers = {};
+            document.getElementById('scorePill-1').classList.add('hidden');
+            renderQuiz40();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderQuiz40();
+        });
+    </script>
+</body>
+</html>

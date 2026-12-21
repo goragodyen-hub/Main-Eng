@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Main Eng">
+  <meta name="theme-color" content="#1C4D44">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" href="./favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+  <title>Main English (ม.2) — Study Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ===================================================================
+       Earthy Botanical Matte Theme (Pinterest: Forest Teal & Warm Walnut)
+       Calm, low-glare deep botanical surfaces + Champagne Sand CTA pills
+       =================================================================== */
+    :root {
+      --bg-canvas: linear-gradient(160deg, #2B4232 0%, #3E5942 48%, #263B2D 100%);
+      --hero-bg: linear-gradient(155deg, #547F6F 0%, #326456 52%, #1C4D44 100%);
+      --panel-teal: linear-gradient(180deg, #327063 0%, #1C4D44 65%, #153D36 100%);
+      --card-moss: linear-gradient(160deg, #7C9D5B 0%, #5B7B40 55%, #466230 100%);
+      --card-walnut: linear-gradient(160deg, #7A583D 0%, #593B26 55%, #422A19 100%);
+      --card-espresso: linear-gradient(160deg, #593C27 0%, #3F2719 60%, #2C1A10 100%);
+
+      --cta-champagne: linear-gradient(180deg, #F7DBB8 0%, #E5BC92 60%, #D39F72 100%);
+      --cta-ink: #3A2416;
+
+      --text-heading: #F4ECD8;
+      --text-body: #D9E5DF;
+      --text-muted: #A9C2BA;
+      --rim-border: rgba(244, 236, 216, 0.20);
+
+      --shadow-card: 0 14px 28px rgba(10, 22, 16, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.20);
+      --shadow-cta: 0 6px 14px rgba(14, 28, 22, 0.38), inset 0 2px 3px rgba(255, 250, 240, 0.65), inset 0 -2px 4px rgba(140, 88, 48, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Prompt', 'Outfit', sans-serif;
+      background: var(--bg-canvas);
+      background-attachment: fixed;
+      color: var(--text-body);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 1.5rem 1.15rem 3rem;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Botanical Leaves Fixed Backdrop */
+    .botanical-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .leaf-cluster {
+      position: absolute;
+      filter: drop-shadow(0 12px 24px rgba(8, 20, 14, 0.38));
+    }
+    .leaf-tr { top: -30px; right: -30px; width: 340px; height: 340px; opacity: 0.72; }
+    .leaf-bl { bottom: -30px; left: -35px; width: 380px; height: 380px; opacity: 0.68; }
+    .leaf-br { bottom: 60px; right: -45px; width: 260px; height: 260px; opacity: 0.45; }
+    .leaf-pattern {
+      position: absolute;
+      inset: 0;
+      opacity: 0.08;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cpath d='M30 130 C30 70, 90 30, 135 25 C125 80, 85 125, 30 130 Z' fill='none' stroke='%23F4ECD8' stroke-width='1.5'/%3E%3Cpath d='M30 130 L135 25' stroke='%23F4ECD8' stroke-width='1'/%3E%3C/svg%3E");
+      background-size: 160px 160px;
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 980px;
+      width: 100%;
+      margin: 0 auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Navbar */
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.4rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .brand-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: rgba(244, 236, 216, 0.14);
+      border: 1px solid var(--rim-border);
+      box-shadow: var(--shadow-card);
+      padding: 4px;
+      overflow: hidden;
+    }
+
+    .brand-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+
+    .brand h1 {
+      font-family: 'Outfit', 'Prompt', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--text-heading);
+      line-height: 1.15;
+    }
+
+    .brand p {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .refresh-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--cta-champagne);
+      color: var(--cta-ink);
+      border: none;
+      padding: 0.55rem 1.25rem;
+      border-radius: 9999px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow-cta);
+      transition: transform 0.18s ease;
+    }
+
+    .refresh-btn:hover { transform: translateY(-2px); }
+
+    /* Hero Forest-Teal Panel */
+    .hero-panel {
+      position: relative;
+      background: var(--hero-bg);
+      border: 1px solid var(--rim-border);
+      border-radius: 24px;
+      padding: 2rem 2rem;
+      margin-bottom: 1.65rem;
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    .hero-panel::after {
+      content: "";
+      position: absolute;
+      right: -40px;
+      bottom: -45px;
+      width: 240px;
+      height: 140px;
+      border-radius: 50%;
+      background: rgba(244, 236, 216, 0.06);
+      pointer-events: none;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.28rem 0.9rem;
+      border-radius: 9999px;
+      background: rgba(21, 61, 54, 0.55);
+      border: 1px solid var(--rim-border);
+      color: #F7DBB8;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-panel h2 {
+      font-family: 'Outfit', 'Prompt', sans-serif;
+      font-size: clamp(1.45rem, 3vw, 2rem);
+      font-weight: 700;
+      color: var(--text-heading);
+      line-height: 1.22;
+      margin-bottom: 0.45rem;
+    }
+
+    .hero-panel p {
+      color: var(--text-body);
+      font-size: 0.95rem;
+      max-width: 660px;
+    }
+
+    /* Bento Lesson Cards */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(295px, 1fr));
+      gap: 1.4rem;
+    }
+
+    .bento-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-decoration: none;
+      color: inherit;
+      border: 1px solid var(--rim-border);
+      border-radius: 22px;
+      padding: 1.65rem;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .bento-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .bento-card.moss { background: var(--card-moss); }
+    .bento-card.walnut { background: var(--card-walnut); }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.1rem;
+    }
+
+    .card-tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.28rem 0.85rem;
+      border-radius: 9999px;
+      background: rgba(15, 28, 22, 0.35);
+      border: 1px solid var(--rim-border);
+      color: #F4ECD8;
+    }
+
+    .icon-disc {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 1.45rem;
+      background: rgba(20, 32, 22, 0.38);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    .bento-card h3 {
+      font-family: 'Outfit', 'Prompt', sans-serif;
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: var(--text-heading);
+      margin-bottom: 0.35rem;
+    }
+
+    .bento-card .subtitle {
+      font-size: 0.93rem;
+      font-weight: 500;
+      color: #F4ECD8;
+      opacity: 0.9;
+      margin-bottom: 0.65rem;
+    }
+
+    .bento-card .desc {
+      font-size: 0.88rem;
+      color: var(--text-body);
+      opacity: 0.85;
+      margin-bottom: 1.45rem;
+      line-height: 1.58;
+    }
+
+    .cta-pill {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      padding: 0.82rem 1.2rem;
+      border-radius: 9999px;
+      background: var(--cta-champagne);
+      color: var(--cta-ink);
+      font-weight: 700;
+      font-size: 0.94rem;
+      box-shadow: var(--shadow-cta);
+    }
+
+    /* Deep Forest Teal PDF Panel */
+    .pdf-panel {
+      margin-top: 1.7rem;
+      background: var(--panel-teal);
+      border: 1px solid var(--rim-border);
+      border-radius: 22px;
+      padding: 1.55rem 1.7rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .pdf-panel h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-heading);
+      margin-bottom: 0.25rem;
+    }
+
+    .pdf-panel p {
+      font-size: 0.87rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .pdf-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.85rem;
+    }
+
+    .pdf-link {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      text-decoration: none;
+      color: var(--text-heading);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--rim-border);
+      padding: 0.8rem 1.1rem;
+      border-radius: 9999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: background 0.18s, transform 0.18s;
+    }
+
+    .pdf-link:hover {
+      background: rgba(247, 219, 184, 0.16);
+      transform: translateY(-2px);
+    }
+
+    footer {
+      margin-top: auto;
+      padding-top: 2rem;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <!-- Earthy Botanical Leaves Backdrop -->
+  <div class="botanical-bg" aria-hidden="true">
+    <div class="leaf-pattern"></div>
+    <!-- Top-Right Glossy Sage & Autumn Leaves -->
+    <svg class="leaf-cluster leaf-tr" viewBox="0 0 320 320" fill="none">
+      <path d="M295 15 C220 20, 155 75, 130 155 C205 150, 275 95, 295 15 Z" fill="#5D8464"/>
+      <path d="M295 15 L130 155" stroke="#92B26D" stroke-width="2" opacity="0.6"/>
+      <path d="M310 95 C245 100, 195 145, 175 210 C240 205, 290 160, 310 95 Z" fill="#8A6546" opacity="0.88"/>
+      <path d="M310 95 L175 210" stroke="#D39F72" stroke-width="1.8" opacity="0.55"/>
+      <path d="M210 -10 C155 15, 115 65, 110 125 C165 105, 205 55, 210 -10 Z" fill="#3B634E" opacity="0.9"/>
+      <path d="M210 -10 L110 125" stroke="#749A8A" stroke-width="1.5" opacity="0.55"/>
+    </svg>
+    <!-- Bottom-Left Lush Forest & Eucalyptus Leaves -->
+    <svg class="leaf-cluster leaf-bl" viewBox="0 0 360 360" fill="none">
+      <path d="M20 340 C30 245, 95 170, 195 145 C180 240, 115 315, 20 340 Z" fill="#4E7355"/>
+      <path d="M20 340 L195 145" stroke="#92B26D" stroke-width="2.2" opacity="0.55"/>
+      <path d="M-10 245 C45 190, 115 160, 185 175 C135 235, 65 265, -10 245 Z" fill="#7D5A3D" opacity="0.85"/>
+      <path d="M-10 245 L185 175" stroke="#CFA97E" stroke-width="1.8" opacity="0.5"/>
+      <path d="M95 365 C120 290, 180 235, 260 225 C235 300, 175 350, 95 365 Z" fill="#325949" opacity="0.92"/>
+      <path d="M95 365 L260 225" stroke="#749A8A" stroke-width="1.8" opacity="0.5"/>
+    </svg>
+    <!-- Mid-Right Subtle Warm Leaf -->
+    <svg class="leaf-cluster leaf-br" viewBox="0 0 240 240" fill="none">
+      <path d="M235 215 C175 195, 125 145, 105 80 C170 95, 220 150, 235 215 Z" fill="#6A8B4C"/>
+      <path d="M235 215 L105 80" stroke="#B7CE96" stroke-width="1.6" opacity="0.5"/>
+    </svg>
+  </div>
+  <div class="app-shell">
+    <header class="navbar">
+      <div class="brand">
+        <div class="brand-icon">
+          <img src="./icons/icon-192.png" alt="Main English Logo">
+        </div>
+        <div>
+          <h1>Main English (ม.2)</h1>
+          <p>Earthy Botanical Calm Study Hub</p>
+        </div>
+      </div>
+      <button type="button" class="refresh-btn" id="btnForceRefresh">🔄 อัปเดต</button>
+    </header>
+
+    <section class="hero-panel">
+      <span class="hero-pill">🌿 โทนสีถนอมสายตา • อ่านสบายไม่แสบตา</span>
+      <h2>ติวเข้มวิชาภาษาอังกฤษพื้นฐาน (Main English)</h2>
+      <p>รวมคู่มือสรุปฉบับสมบูรณ์ ภาพการ์ตูน แบบฝึกหัดโต้ตอบ และเอกสาร PDF พร้อมพิมพ์ A4 สำหรับเตรียมสอบกลางภาค ม.2</p>
+    </section>
+
+    <main class="cards-grid">
+      <a class="bento-card moss" href="past%20simple%202.html">
+        <div>
+          <div class="card-top">
+            <span class="card-tag">Grammar &bull; Lesson 1</span>
+            <div class="icon-disc">⏳</div>
+          </div>
+          <h3>Past Simple vs. Past Continuous</h3>
+          <p class="subtitle">ติวเข้ม Past Simple vs. Past Continuous (ฉบับสมบูรณ์ ม.2)</p>
+          <p class="desc">เปรียบเทียบโครงสร้าง When / While, กริยา 3 ช่อง, Stative Verbs พร้อมแบบทดสอบรวม 40 ข้อในชุดเดียวจบ</p>
+        </div>
+        <div class="cta-pill">เข้าสู่บทเรียน Past Simple 2 →</div>
+      </a>
+
+      <a class="bento-card walnut" href="play%2Cgo%2Cdo2.html">
+        <div>
+          <div class="card-top">
+            <span class="card-tag">Vocabulary &bull; Lesson 2</span>
+            <div class="icon-disc">🏅</div>
+          </div>
+          <h3>Play vs. Go vs. Do</h3>
+          <p class="subtitle">คู่มือติวและแบบฝึกหัด Sports &amp; Activities ม.2</p>
+          <p class="desc">3-Step Decision Tree แยกแยะ Play / Go / Do + ข้อยกเว้น พร้อมแบบทดสอบรวม 50 ข้อในชุดเดียวจบ</p>
+        </div>
+        <div class="cta-pill">เข้าสู่บทเรียน Play, Go, Do →</div>
+      </a>
+    </main>
+
+    <section class="pdf-panel">
+      <h3>📄 ดาวน์โหลดเอกสาร PDF (พร้อมพิมพ์ A4)</h3>
+      <p>สำหรับพิมพ์ลงกระดาษหรือเปิดจดใน iPad / GoodNotes (รองรับภาษาไทยสมบูรณ์)</p>
+      <div class="pdf-grid">
+        <a class="pdf-link" href="./pdf/Lesson-1-Past-Simple-vs-Past-Continuous.pdf" target="_blank">📖 แบบเรียน: Past Simple vs. Past Continuous (PDF)</a>
+        <a class="pdf-link" href="./pdf/Test-1-Past-Simple-vs-Past-Continuous-40-Items.pdf" target="_blank">📝 แบบทดสอบ 40 ข้อ: Past Simple vs. Continuous (PDF)</a>
+        <a class="pdf-link" href="./pdf/Lesson-2-Play-Go-Do.pdf" target="_blank">📖 แบบเรียน: Play vs. Go vs. Do (PDF)</a>
+        <a class="pdf-link" href="./pdf/Test-2-Play-Go-Do.pdf" target="_blank">📝 แบบทดสอบ 50 ข้อ: Play vs. Go vs. Do (PDF)</a>
+      </div>
+    </section>
+
+    <footer>Main English (ม.2) • Earthy Botanical Matte Theme • PWA Ready</footer>
+  </div>
+
+  <script>
+    const sessionVer = Date.now();
+    document.querySelectorAll('a.bento-card').forEach((card) => {
+      const baseHref = card.getAttribute('href').split('?')[0];
+      card.setAttribute('href', `${baseHref}?v=${sessionVer}`);
+    });
+
+    const refreshBtn = document.getElementById('btnForceRefresh');
+    refreshBtn.addEventListener('click', async () => {
+      refreshBtn.textContent = '⏳ กำลังอัปเดต...';
+      refreshBtn.disabled = true;
+      try {
+        if ('caches' in window) {
+          const keys = await caches.keys();
+          await Promise.all(keys.map((k) => caches.delete(k)));
+        }
+        if ('serviceWorker' in navigator) {
+          const regs = await navigator.serviceWorker.getRegistrations();
+          await Promise.all(regs.map((r) => r.unregister()));
+        }
+      } catch (_) {}
+      const cleanUrl = window.location.href.split('?')[0].split('#')[0];
+      window.location.replace(`${cleanUrl}?v=${Date.now()}`);
+    });
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
