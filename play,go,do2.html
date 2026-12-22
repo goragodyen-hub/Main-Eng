@@ -764,7 +764,116 @@
     .print-header {
       display: none;
     }
-  </style>
+  
+/* === COLLAPSIBLE TOPIC ACCORDION (CLEAN VIEW) === */
+.grid-2 { align-items: start; }
+.acc-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding: 12px 16px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(42, 54, 88, 0.85) 0%, rgba(27, 35, 61, 0.90) 100%);
+  border: 1px solid rgba(140, 165, 215, 0.16);
+  box-shadow: 0 8px 20px rgba(8, 12, 28, 0.42);
+}
+.acc-toolbar-hint {
+  font-size: 0.88rem;
+  color: #B6C2DC;
+  font-weight: 500;
+}
+.acc-toolbar-btns {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.acc-ctrl-btn {
+  padding: 6px 14px;
+  border-radius: 9999px;
+  border: 1px solid rgba(140, 165, 215, 0.22);
+  background: linear-gradient(180deg, #2A3658 0%, #1B233D 100%);
+  color: #F3F6FC;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s, border-color 0.15s, color 0.15s;
+}
+.acc-ctrl-btn:hover {
+  border-color: #5CE6C8;
+  color: #5CE6C8;
+  transform: translateY(-1px);
+}
+.acc-card {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.acc-card:not(.open) {
+  padding-top: 15px !important;
+  padding-bottom: 15px !important;
+}
+.acc-trigger {
+  display: flex !important;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  user-select: none;
+  margin-bottom: 0 !important;
+  padding: 2px 4px;
+  border-radius: 12px;
+  transition: opacity 0.15s ease;
+}
+.acc-trigger:hover { opacity: 0.92; }
+.acc-card.open .acc-trigger {
+  margin-bottom: 14px !important;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(140, 165, 215, 0.14);
+}
+.acc-chevron {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  padding: 5px 12px;
+  border-radius: 9999px;
+  background: rgba(25, 33, 59, 0.85);
+  border: 1px solid rgba(92, 230, 200, 0.35);
+  color: #5CE6C8;
+  font-size: 0.78rem;
+  font-weight: 700;
+  transition: all 0.2s ease;
+}
+.acc-card.open .acc-chevron {
+  background: linear-gradient(135deg, #FFC642 0%, #FF9E22 100%);
+  border-color: transparent;
+  color: #1E2944;
+}
+.acc-body {
+  display: none;
+  animation: accFade 0.22s ease;
+}
+.acc-card.open .acc-body {
+  display: block;
+}
+@keyframes accFade {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+body.light-mode .acc-toolbar { background: #f1f5f9; border-color: #cbd5e1; box-shadow: none; }
+body.light-mode .acc-toolbar-hint { color: #334155; }
+body.light-mode .acc-ctrl-btn { background: #ffffff; color: #0f172a; border-color: #cbd5e1; }
+body.light-mode .acc-chevron { background: #e2e8f0; color: #0f172a; border-color: #94a3b8; }
+body.a4-expanded .acc-body { display: block !important; }
+body.a4-expanded .acc-toolbar, body.a4-expanded .acc-chevron { display: none !important; }
+@media print {
+  .acc-toolbar, .acc-chevron { display: none !important; }
+  .acc-body { display: block !important; }
+}
+
+</style>
 </head>
 <body>
   <!-- Earthy Botanical Leaves Backdrop -->
@@ -1698,5 +1807,92 @@
 
     renderQuiz50();
   </script>
+
+<script>
+(function initLessonAccordions() {
+  const panel = document.querySelector('#guide');
+  if (!panel) return;
+  const cards = Array.from(panel.querySelectorAll('.card'));
+  if (!cards.length) return;
+
+  // Insert Expand All / Collapse All toolbar at top of lesson tab
+  const bar = document.createElement('div');
+  bar.className = 'acc-toolbar no-print';
+  bar.innerHTML = `
+    <span class="acc-toolbar-hint">💡 กดที่ชื่อหัวข้อด้านล่างเพื่อเปิดอ่านทีละเรื่อง (หน้าจะได้ไม่รกครับ)</span>
+    <div class="acc-toolbar-btns">
+      <button type="button" class="acc-ctrl-btn" id="accExpandAll">📂 เปิดทั้งหมด</button>
+      <button type="button" class="acc-ctrl-btn" id="accCollapseAll">📁 พับทั้งหมด</button>
+    </div>
+  `;
+  panel.insertBefore(bar, panel.firstChild);
+
+  cards.forEach((card) => {
+    const header = card.querySelector('h2');
+    if (!header) return;
+
+    card.classList.add('acc-card');
+
+    // Wrap all elements after header into .acc-body
+    const body = document.createElement('div');
+    body.className = 'acc-body';
+    const children = Array.from(card.childNodes);
+    let afterHeader = false;
+    children.forEach((node) => {
+      if (node === header) {
+        afterHeader = true;
+        return;
+      }
+      if (afterHeader) body.appendChild(node);
+    });
+    card.appendChild(body);
+
+    // Style header as clickable trigger + chevron badge
+    header.classList.add('acc-trigger');
+    header.setAttribute('role', 'button');
+    header.setAttribute('tabindex', '0');
+    header.setAttribute('aria-expanded', 'false');
+
+    const chevron = document.createElement('span');
+    chevron.className = 'acc-chevron';
+    chevron.textContent = '▼ เปิดอ่าน';
+    header.appendChild(chevron);
+
+    function setOpen(open) {
+      card.classList.toggle('open', open);
+      header.setAttribute('aria-expanded', String(open));
+      chevron.textContent = open ? '▲ พับเก็บ' : '▼ เปิดอ่าน';
+    }
+
+    header.addEventListener('click', () => setOpen(!card.classList.contains('open')));
+    header.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        setOpen(!card.classList.contains('open'));
+      }
+    });
+  });
+
+  document.getElementById('accExpandAll').addEventListener('click', () => {
+    cards.forEach((c) => {
+      c.classList.add('open');
+      const h = c.querySelector('.acc-trigger');
+      const ch = c.querySelector('.acc-chevron');
+      if (h) h.setAttribute('aria-expanded', 'true');
+      if (ch) ch.textContent = '▲ พับเก็บ';
+    });
+  });
+
+  document.getElementById('accCollapseAll').addEventListener('click', () => {
+    cards.forEach((c) => {
+      c.classList.remove('open');
+      const h = c.querySelector('.acc-trigger');
+      const ch = c.querySelector('.acc-chevron');
+      if (h) h.setAttribute('aria-expanded', 'false');
+      if (ch) ch.textContent = '▼ เปิดอ่าน';
+    });
+  });
+})();
+</script>
 </body>
 </html>
