@@ -10,7 +10,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Main Eng">
-  <meta name="theme-color" content="#1B2A2F">
+  <meta name="theme-color" content="#1C2542">
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/png" href="./favicon.png">
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
@@ -20,67 +20,51 @@
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
     /* ===================================================================
-       System OS — Tactile Matte Dark-Slate & Warm Peach-Coral Theme
-       (Low-Glare Deep Petrol-Slate + Luminous Coral-Peach Accents)
+       Midnight Slate & Warm Luminous Accents (Pillowy Dark Neumorphism)
+       Faithful replication of Pinterest Pin 841680617905206200
        =================================================================== */
     :root {
-      --bg-deep: #1B2A2F;
-      --bg-mid: #223338;
-      --surface-frame: rgba(35, 52, 57, 0.72);
-      --surface-card: #263B40;
-      --surface-card-hover: #2C4349;
-      --surface-recessed: #18272B;
+      --card-elevated: linear-gradient(180deg, #354368 0%, #212B48 100%);
+      --card-pill: linear-gradient(180deg, #2A3658 0%, #1B233D 100%);
+      --card-recessed: linear-gradient(180deg, #19213B 0%, #131A30 100%);
 
-      --coral: #FF9A8B;
-      --coral-top: #F8A695;
-      --coral-hover: #FF857A;
-      --coral-rim: rgba(255, 154, 139, 0.48);
-      --coral-glow: 0 0 20px rgba(255, 154, 139, 0.28);
+      --hero-mint-indigo: linear-gradient(155deg, #1BE8C4 0%, #14A6A8 30%, #224E8C 68%, #262468 100%);
+      --cta-amber: linear-gradient(135deg, #FFC642 0%, #FF9E22 55%, #F57E17 100%);
+      --cta-coral: linear-gradient(180deg, #FF8272 0%, #FF5C4D 100%);
+      --tile-yellow: linear-gradient(180deg, #FFE055 0%, #FFB324 100%);
+      --tile-pink: linear-gradient(180deg, #FF6B7D 0%, #F44862 100%);
+      --frame-mint-amber: linear-gradient(135deg, #1DD6B2 0%, #F7BC2A 52%, #F28A24 100%);
 
-      --olive: #9BB874;
-      --olive-bg: rgba(70, 91, 67, 0.45);
-      --sky: #68BBE8;
-      --sky-bg: rgba(35, 61, 71, 0.65);
+      --text-white: #F3F6FC;
+      --text-body: #B6C2DC;
+      --text-muted: #7C8AA8;
+      --text-gold: #FFB84D;
+      --text-mint: #5CE6C8;
 
-      --text-primary: #E9EFF0;
-      --text-secondary: #B4C5C8;
-      --text-muted: #7E9398;
-      --ink-dark: #1C2326;
-
-      --border-hairline: rgba(148, 178, 184, 0.20);
-      --border-card: #3D545A;
-      --shadow-card: 0 10px 26px rgba(10, 18, 22, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      --shadow-dark: 0 12px 28px rgba(8, 12, 28, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      --shadow-hero: 0 18px 38px rgba(10, 15, 40, 0.65), inset 0 1.5px 1px rgba(255, 255, 255, 0.30);
+      --shadow-amber: 0 10px 26px rgba(255, 152, 34, 0.38), inset 0 1.5px 1px rgba(255, 255, 255, 0.40);
+      --shadow-coral: 0 10px 26px rgba(255, 92, 77, 0.38), inset 0 1.5px 1px rgba(255, 255, 255, 0.38);
+      --shadow-white-pill: 0 10px 24px rgba(8, 14, 34, 0.42), inset 0 2px 3px rgba(255, 255, 255, 0.95);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: 'Prompt', 'Outfit', sans-serif;
-      background-color: var(--bg-deep);
+      background-color: #151B36;
       background-image:
-        radial-gradient(circle at 0% 0%, rgba(228, 166, 136, 0.22) 0%, rgba(214, 152, 125, 0.09) 28%, transparent 60%),
-        radial-gradient(circle at 100% 100%, rgba(42, 62, 66, 0.65) 0%, transparent 55%),
-        linear-gradient(145deg, #223338 0%, #1B2A2F 55%, #162328 100%);
+        radial-gradient(ellipse 65% 42% at 92% 0%, rgba(108, 228, 190, 0.34) 0%, rgba(58, 191, 160, 0.14) 38%, transparent 70%),
+        radial-gradient(ellipse 60% 42% at 8% 0%, rgba(126, 134, 158, 0.42) 0%, rgba(70, 83, 115, 0.18) 42%, transparent 72%),
+        linear-gradient(180deg, #232E4D 0%, #1C2542 42%, #151B36 78%, #10152B 100%);
       background-attachment: fixed;
-      color: var(--text-secondary);
+      color: var(--text-body);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       padding: 1.6rem 1.15rem 3rem;
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
-    }
-
-    /* Subtle Technical Blueprint Grid Overlay */
-    .blueprint-grid {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      background-image:
-        linear-gradient(to right, rgba(148, 178, 184, 0.05) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(148, 178, 184, 0.05) 1px, transparent 1px);
-      background-size: 48px 48px;
     }
 
     .app-shell {
@@ -92,33 +76,36 @@
       flex: 1;
       display: flex;
       flex-direction: column;
+      gap: 1.4rem;
     }
 
-    /* Navbar */
+    /* Pillowy Top Bar */
     .navbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 1rem;
-      margin-bottom: 1.4rem;
-      padding-bottom: 1rem;
-      border-bottom: 1px solid var(--border-hairline);
+      background: var(--card-elevated);
+      border: 1px solid rgba(140, 165, 215, 0.14);
+      border-radius: 22px;
+      padding: 0.95rem 1.25rem;
+      box-shadow: var(--shadow-dark);
       flex-wrap: wrap;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 0.85rem;
+      gap: 0.9rem;
     }
 
     .brand-icon {
       width: 50px;
       height: 50px;
-      border-radius: 12px;
-      background: var(--surface-recessed);
-      border: 1px solid var(--border-card);
-      box-shadow: var(--shadow-card);
+      border-radius: 14px;
+      background: var(--card-recessed);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: var(--shadow-dark);
       padding: 3px;
       overflow: hidden;
     }
@@ -127,112 +114,92 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      border-radius: 9px;
+      border-radius: 11px;
     }
 
     .brand h1 {
       font-family: 'Outfit', 'Prompt', sans-serif;
-      font-size: 1.4rem;
+      font-size: 1.38rem;
       font-weight: 800;
-      color: var(--text-primary);
+      color: var(--text-white);
       line-height: 1.15;
     }
 
     .brand p {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
+      font-size: 0.82rem;
+      color: var(--text-mint);
+      font-weight: 500;
     }
 
+    /* Crisp Off-White Top-Right Pill (Signature Contrast Anchor) */
     .refresh-btn {
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
-      background: var(--surface-card);
-      color: var(--coral);
-      border: 1px solid var(--coral-rim);
-      padding: 0.52rem 1.2rem;
+      background: #F4F7FB;
+      color: #1E2944;
+      border: 1px solid #D7E2EE;
+      padding: 0.58rem 1.3rem;
       border-radius: 9999px;
       font-family: inherit;
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       font-weight: 700;
       cursor: pointer;
-      box-shadow: var(--shadow-card), var(--coral-glow);
-      transition: transform 0.16s ease, background 0.16s ease;
+      box-shadow: var(--shadow-white-pill);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
 
     .refresh-btn:hover {
-      background: var(--coral);
-      color: var(--ink-dark);
       transform: translateY(-2px);
+      background: #FFFFFF;
     }
 
-    /* Blueprint Section Label */
-    .sys-label {
-      font-family: 'Outfit', sans-serif;
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      margin-bottom: 0.65rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-    .sys-label::before {
-      content: "";
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--coral);
-      box-shadow: 0 0 8px var(--coral);
-    }
-
-    /* Hero Slate Module */
+    /* Signature Mint-Aqua → Cobalt → Royal Indigo Hero Card */
     .hero-panel {
       position: relative;
-      background: var(--surface-frame);
-      backdrop-filter: blur(8px);
-      border: 1px solid var(--border-card);
-      border-radius: 14px;
-      padding: 1.75rem 1.9rem;
-      margin-bottom: 1.5rem;
-      box-shadow: var(--shadow-card);
+      background: var(--hero-mint-indigo);
+      border-radius: 26px;
+      padding: 2rem 2.1rem;
+      box-shadow: var(--shadow-hero);
       overflow: hidden;
     }
 
-    .hero-panel::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 2px;
-      background: linear-gradient(90deg, var(--coral) 0%, rgba(255, 154, 139, 0.15) 60%, transparent 100%);
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.3rem 0.95rem;
+      border-radius: 9999px;
+      background: rgba(16, 21, 43, 0.30);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #FFFFFF;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+      backdrop-filter: blur(6px);
     }
 
     .hero-panel h2 {
       font-family: 'Outfit', 'Prompt', sans-serif;
-      font-size: clamp(1.38rem, 2.8vw, 1.88rem);
+      font-size: clamp(1.45rem, 3vw, 2.02rem);
       font-weight: 800;
-      color: var(--text-primary);
-      line-height: 1.25;
-      margin-bottom: 0.45rem;
+      color: #FFFFFF;
+      line-height: 1.24;
+      margin-bottom: 0.5rem;
+      text-shadow: 0 2px 10px rgba(10, 20, 48, 0.28);
     }
 
     .hero-panel p {
-      color: var(--text-secondary);
-      font-size: 0.93rem;
-      max-width: 680px;
+      color: rgba(243, 246, 252, 0.92);
+      font-size: 0.95rem;
+      max-width: 670px;
     }
 
-    /* Bento Modules */
+    /* Pillowy Dark Bento Cards */
     .cards-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(295px, 1fr));
-      gap: 1.3rem;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.35rem;
     }
 
     .bento-card {
@@ -241,148 +208,162 @@
       justify-content: space-between;
       text-decoration: none;
       color: inherit;
-      background: var(--surface-card);
-      border: 1px solid var(--border-card);
-      border-radius: 14px;
-      padding: 1.55rem;
-      box-shadow: var(--shadow-card);
-      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      background: var(--card-elevated);
+      border: 1px solid rgba(140, 165, 215, 0.13);
+      border-radius: 24px;
+      padding: 1.65rem;
+      box-shadow: var(--shadow-dark);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
     .bento-card:hover {
-      transform: translateY(-3px);
-      background: var(--surface-card-hover);
-      border-color: var(--coral-rim);
-      box-shadow: 0 14px 30px rgba(10, 18, 22, 0.55), var(--coral-glow);
+      transform: translateY(-4px);
+      box-shadow: 0 18px 36px rgba(6, 10, 24, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.20);
     }
 
     .card-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 1rem;
+      margin-bottom: 1.15rem;
     }
 
     .card-tag {
-      font-size: 0.74rem;
+      font-size: 0.75rem;
       font-weight: 700;
-      padding: 0.25rem 0.75rem;
+      padding: 0.3rem 0.9rem;
       border-radius: 9999px;
-      letter-spacing: 0.03em;
+      background: var(--card-recessed);
+      border: 1px solid rgba(140, 165, 215, 0.16);
+      color: var(--text-mint);
     }
 
-    .tag-olive {
-      background: var(--olive-bg);
-      border: 1px solid rgba(155, 184, 116, 0.48);
-      color: #CBE0A8;
-    }
-
-    .tag-sky {
-      background: var(--sky-bg);
-      border: 1px solid rgba(104, 187, 232, 0.45);
-      color: #9FD6F5;
-    }
-
-    .icon-disc {
-      width: 44px;
-      height: 44px;
-      border-radius: 10px;
+    /* Color-Coded Square Icon Tiles (Sunflower Yellow & Coral-Pink) */
+    .icon-tile {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
       display: grid;
       place-items: center;
-      font-size: 1.3rem;
-      background: var(--surface-recessed);
-      border: 1px solid var(--border-card);
+      font-size: 1.45rem;
+    }
+
+    .tile-yellow {
+      background: var(--tile-yellow);
+      color: #3B2408;
+      box-shadow: 0 8px 20px rgba(255, 198, 66, 0.35), inset 0 1.5px 1px rgba(255, 255, 255, 0.48);
+    }
+
+    .tile-pink {
+      background: var(--tile-pink);
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px rgba(244, 72, 98, 0.38), inset 0 1.5px 1px rgba(255, 255, 255, 0.42);
     }
 
     .bento-card h3 {
       font-family: 'Outfit', 'Prompt', sans-serif;
-      font-size: 1.28rem;
-      font-weight: 700;
-      color: var(--text-primary);
-      margin-bottom: 0.3rem;
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: var(--text-white);
+      margin-bottom: 0.35rem;
     }
 
     .bento-card .subtitle {
-      font-size: 0.9rem;
-      font-weight: 500;
-      color: var(--coral);
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-gold);
       margin-bottom: 0.6rem;
     }
 
     .bento-card .desc {
-      font-size: 0.87rem;
-      color: var(--text-secondary);
-      margin-bottom: 1.4rem;
+      font-size: 0.88rem;
+      color: var(--text-body);
+      margin-bottom: 1.5rem;
       line-height: 1.58;
     }
 
+    /* Vibrant Pillowy CTA Buttons with Matching Colored Under-Glow */
     .cta-pill {
       display: inline-flex;
       justify-content: center;
       align-items: center;
       width: 100%;
-      padding: 0.78rem 1.15rem;
-      border-radius: 10px;
-      background: linear-gradient(180deg, var(--coral-top) 0%, var(--coral) 100%);
-      color: var(--ink-dark);
+      padding: 0.88rem 1.25rem;
+      border-radius: 16px;
+      color: #FFFFFF;
       font-weight: 700;
-      font-size: 0.92rem;
-      box-shadow: 0 6px 16px rgba(10, 18, 22, 0.38), var(--coral-glow);
+      font-size: 0.95rem;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.16);
     }
 
-    /* PDF Section */
+    .cta-amber {
+      background: var(--cta-amber);
+      box-shadow: var(--shadow-amber);
+    }
+
+    .cta-coral {
+      background: var(--cta-coral);
+      box-shadow: var(--shadow-coral);
+    }
+
+    /* Signature Mint-to-Amber Gradient Frame with Dark/Luminous PDF Panel */
+    .pdf-wrapper {
+      background: var(--frame-mint-amber);
+      padding: 2px;
+      border-radius: 26px;
+      box-shadow: 0 16px 34px rgba(8, 12, 28, 0.55);
+    }
+
     .pdf-panel {
-      margin-top: 1.5rem;
-      background: var(--surface-frame);
-      border: 1px solid var(--border-card);
-      border-radius: 14px;
-      padding: 1.45rem 1.65rem;
-      box-shadow: var(--shadow-card);
+      background: var(--card-elevated);
+      border-radius: 24px;
+      padding: 1.55rem 1.7rem;
     }
 
     .pdf-panel h3 {
-      font-size: 1.06rem;
-      font-weight: 700;
-      color: var(--text-primary);
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--text-white);
       margin-bottom: 0.25rem;
     }
 
     .pdf-panel p {
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       color: var(--text-muted);
-      margin-bottom: 1rem;
+      margin-bottom: 1.05rem;
     }
 
     .pdf-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 0.8rem;
+      gap: 0.85rem;
     }
 
     .pdf-link {
       display: flex;
       align-items: center;
-      gap: 0.55rem;
+      gap: 0.6rem;
       text-decoration: none;
-      color: var(--text-primary);
-      background: var(--surface-recessed);
-      border: 1px solid var(--border-card);
-      padding: 0.75rem 1.05rem;
-      border-radius: 10px;
-      font-size: 0.86rem;
+      color: var(--text-white);
+      background: var(--card-pill);
+      border: 1px solid rgba(140, 165, 215, 0.15);
+      padding: 0.82rem 1.15rem;
+      border-radius: 14px;
+      font-size: 0.88rem;
       font-weight: 600;
-      transition: border-color 0.16s, color 0.16s, transform 0.16s;
+      box-shadow: var(--shadow-dark);
+      transition: transform 0.16s, border-color 0.16s, color 0.16s;
     }
 
     .pdf-link:hover {
-      border-color: var(--coral-rim);
-      color: var(--coral);
+      border-color: rgba(92, 230, 200, 0.55);
+      color: var(--text-mint);
       transform: translateY(-2px);
     }
 
     footer {
       margin-top: auto;
-      padding-top: 2rem;
+      padding-top: 1.2rem;
       text-align: center;
       font-size: 0.8rem;
       color: var(--text-muted);
@@ -390,8 +371,6 @@
   </style>
 </head>
 <body>
-  <div class="blueprint-grid" aria-hidden="true"></div>
-
   <div class="app-shell">
     <header class="navbar">
       <div class="brand">
@@ -400,14 +379,14 @@
         </div>
         <div>
           <h1>Main English (ม.2)</h1>
-          <p>System Slate • Low-Glare Study Hub</p>
+          <p>Midnight Slate • Luminous Study Hub</p>
         </div>
       </div>
       <button type="button" class="refresh-btn" id="btnForceRefresh">🔄 อัปเดต</button>
     </header>
 
     <section class="hero-panel">
-      <div class="sys-label">LOW-GLARE MATTE DARK-SLATE • สบายตาไม่แสบตา</div>
+      <span class="hero-pill">✨ Midnight Slate &amp; Mint Luminous • ถนอมสายตา</span>
       <h2>ติวเข้มวิชาภาษาอังกฤษพื้นฐาน (Main English)</h2>
       <p>รวมคู่มือสรุปฉบับสมบูรณ์ แบบฝึกหัดโต้ตอบ และเอกสาร PDF สีพาสเทลพร้อมพิมพ์ A4 สำหรับเตรียมสอบกลางภาค ม.2</p>
     </section>
@@ -416,43 +395,44 @@
       <a class="bento-card" href="past%20simple%202.html">
         <div>
           <div class="card-top">
-            <span class="card-tag tag-olive">Grammar &bull; Lesson 1</span>
-            <div class="icon-disc">⏳</div>
+            <span class="card-tag">Grammar &bull; Lesson 1</span>
+            <div class="icon-tile tile-yellow">⏳</div>
           </div>
           <h3>Past Simple vs. Past Continuous</h3>
           <p class="subtitle">ติวเข้ม Past Simple vs. Past Continuous (ฉบับสมบูรณ์ ม.2)</p>
           <p class="desc">เปรียบเทียบโครงสร้าง When / While, กริยา 3 ช่อง, Stative Verbs พร้อมแบบทดสอบรวม 40 ข้อในชุดเดียวจบ</p>
         </div>
-        <div class="cta-pill">เข้าสู่บทเรียน Past Simple 2 →</div>
+        <div class="cta-pill cta-amber">เข้าสู่บทเรียน Past Simple 2 →</div>
       </a>
 
       <a class="bento-card" href="play%2Cgo%2Cdo2.html">
         <div>
           <div class="card-top">
-            <span class="card-tag tag-sky">Vocabulary &bull; Lesson 2</span>
-            <div class="icon-disc">🏅</div>
+            <span class="card-tag">Vocabulary &bull; Lesson 2</span>
+            <div class="icon-tile tile-pink">🏅</div>
           </div>
           <h3>Play vs. Go vs. Do</h3>
           <p class="subtitle">คู่มือติวและแบบฝึกหัด Sports &amp; Activities ม.2</p>
           <p class="desc">3-Step Decision Tree แยกแยะ Play / Go / Do + ข้อยกเว้น พร้อมแบบทดสอบรวม 50 ข้อในชุดเดียวจบ</p>
         </div>
-        <div class="cta-pill">เข้าสู่บทเรียน Play, Go, Do →</div>
+        <div class="cta-pill cta-coral">เข้าสู่บทเรียน Play, Go, Do →</div>
       </a>
     </main>
 
-    <section class="pdf-panel">
-      <div class="sys-label">PRINTABLE A4 DOCUMENTS</div>
-      <h3>📄 ดาวน์โหลดเอกสาร PDF สีพาสเทล (พร้อมพิมพ์ A4)</h3>
-      <p>สำหรับพิมพ์ลงกระดาษหรือเปิดจดใน iPad / GoodNotes (รองรับภาษาไทยสมบูรณ์)</p>
-      <div class="pdf-grid">
-        <a class="pdf-link" href="./pdf/Lesson-1-Past-Simple-vs-Past-Continuous-pastel.pdf" target="_blank">📖 แบบเรียน: Past Simple vs. Past Continuous (PDF)</a>
-        <a class="pdf-link" href="./pdf/Test-1-Past-Simple-vs-Past-Continuous-40-Items.pdf" target="_blank">📝 แบบทดสอบ 40 ข้อ: Past Simple vs. Continuous (PDF)</a>
-        <a class="pdf-link" href="./pdf/Lesson-2-Play-Go-Do-pastel.pdf" target="_blank">📖 แบบเรียน: Play vs. Go vs. Do (PDF)</a>
-        <a class="pdf-link" href="./pdf/Test-2-Play-Go-Do.pdf" target="_blank">📝 แบบทดสอบ 50 ข้อ: Play vs. Go vs. Do (PDF)</a>
-      </div>
-    </section>
+    <div class="pdf-wrapper">
+      <section class="pdf-panel">
+        <h3>📄 ดาวน์โหลดเอกสาร PDF สีพาสเทล (พร้อมพิมพ์ A4)</h3>
+        <p>สำหรับพิมพ์ลงกระดาษหรือเปิดจดใน iPad / GoodNotes (รองรับภาษาไทยสมบูรณ์)</p>
+        <div class="pdf-grid">
+          <a class="pdf-link" href="./pdf/Lesson-1-Past-Simple-vs-Past-Continuous-pastel.pdf" target="_blank">📖 แบบเรียน: Past Simple vs. Past Continuous (PDF)</a>
+          <a class="pdf-link" href="./pdf/Test-1-Past-Simple-vs-Past-Continuous-40-Items.pdf" target="_blank">📝 แบบทดสอบ 40 ข้อ: Past Simple vs. Continuous (PDF)</a>
+          <a class="pdf-link" href="./pdf/Lesson-2-Play-Go-Do-pastel.pdf" target="_blank">📖 แบบเรียน: Play vs. Go vs. Do (PDF)</a>
+          <a class="pdf-link" href="./pdf/Test-2-Play-Go-Do.pdf" target="_blank">📝 แบบทดสอบ 50 ข้อ: Play vs. Go vs. Do (PDF)</a>
+        </div>
+      </section>
+    </div>
 
-    <footer>Main English (ม.2) • System OS Matte Dark-Slate Theme • PWA Ready</footer>
+    <footer>Main English (ม.2) • Midnight Slate Luminous Theme • PWA Ready</footer>
   </div>
 
   <script>
