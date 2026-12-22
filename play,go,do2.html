@@ -9,83 +9,91 @@
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&family=Noto+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
   <style>
     /* ===================================================================
-       Earthy Botanical Matte Theme (Forest Teal & Warm Walnut — Calm Low-Glare)
+       Soft 3D Claymorphism / Matte Ceramic Pastel Theme
+       (Warm Oat #EFEAE4, Porcelain #F9F5F0, Sage #9EC0B3, Powder Blue #A6CEE3)
        =================================================================== */
     :root {
-      --bg-sky: #2B4232;
-      --bg-sand-light: #3E5942;
-      --bg-sand-mid: #2C4838;
-      --bg-sand-deep: #1F3528;
+      --bg-sky: #EFEAE4;
+      --bg-sand-light: #ECE5DD;
+      --bg-sand-mid: #E9E1D8;
+      --bg-sand-deep: #E7DFD6;
 
-      --clay-cream: #1C4D44;
-      --clay-cream-deep: #153D36;
-      --clay-recessed: #12332D;
+      --clay-cream: #F9F5F0;
+      --clay-cream-deep: #F4ECE4;
+      --clay-recessed: #EFE8DF;
 
-      --clay-sage: #6A8B4C;
-      --clay-sage-light: #92B26D;
-      --clay-sage-deep: #55743C;
+      --clay-sage: #9EC0B3;
+      --clay-sage-light: #DCEAE4;
+      --clay-sage-deep: #7EA798;
 
-      --clay-terracotta: #E5BC92;
-      --clay-terracotta-light: #F7DBB8;
-      --clay-terracotta-deep: #B5895A;
+      --clay-terracotta: #A6CEE3;
+      --clay-terracotta-light: #DCECF5;
+      --clay-terracotta-deep: #7FB3D5;
 
-      --clay-honey: #CFA97E;
-      --clay-honey-light: #E5BC92;
-      --clay-honey-deep: #846043;
+      --clay-honey: #DFC9BC;
+      --clay-honey-light: #F5EFE0;
+      --clay-honey-deep: #CEB3A3;
 
-      --clay-rose: #C86D5F;
-      --clay-rose-deep: #A04E42;
+      --clay-rose: #F2C6C6;
+      --clay-rose-deep: #E8A9AD;
 
-      --bg-primary: #153D36;
-      --bg-secondary: #1C4D44;
-      --bg-tertiary: #2A5B50;
-      --text-primary: #F4ECD8;
-      --text-secondary: #D9E5DF;
-      --text-muted: #A9C2BA;
-      --text-on-color: #3A2416;
+      --bg-primary: #EFEAE4;
+      --bg-secondary: #F9F5F0;
+      --bg-tertiary: #F2ECE4;
+      --text-primary: #1E2226;
+      --text-secondary: #5C5854;
+      --text-muted: #8E8780;
+      --text-on-color: #1E2226;
 
-      --accent-play: #E5BC92;
-      --accent-go: #92B26D;
-      --accent-do: #F7DBB8;
-      --accent-danger: #E5988B;
-      --border-color: rgba(244, 236, 216, 0.22);
+      --accent-play: #3B7EA1;
+      --accent-go: #3D7363;
+      --accent-do: #8C672A;
+      --accent-danger: #B25259;
+      --border-color: #E3D9CF;
 
-      --shadow-clay-card: 0 12px 26px rgba(10, 22, 16, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.18);
-      --shadow-clay-tile: 0 6px 14px rgba(14, 28, 22, 0.38), inset 0 2px 3px rgba(255, 250, 240, 0.5), inset 0 -2px 4px rgba(120, 72, 36, 0.3);
-      --shadow-clay-cream-tile: 0 6px 14px rgba(10, 22, 16, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.16);
-      --shadow-clay-recessed: inset 2px 3px 6px rgba(8, 20, 16, 0.35), inset -1px -1px 3px rgba(255, 255, 255, 0.08);
-      --shadow-clay-btn-hover: 0 10px 20px rgba(10, 22, 16, 0.44), inset 0 2px 3px rgba(255, 250, 240, 0.55);
+      --shadow-clay-card: 0 14px 30px rgba(135, 118, 102, 0.15), inset 0 2px 4px rgba(255, 255, 255, 0.88), inset 0 -2px 5px rgba(168, 148, 130, 0.12);
+      --shadow-clay-tile: 0 8px 18px rgba(135, 118, 102, 0.16), inset 0 2px 3px rgba(255, 255, 255, 0.85), inset 0 -2px 4px rgba(120, 105, 90, 0.14);
+      --shadow-clay-cream-tile: 0 6px 14px rgba(135, 118, 102, 0.12), inset 0 2px 3px rgba(255, 255, 255, 0.90);
+      --shadow-clay-recessed: inset 2px 3px 6px rgba(155, 138, 122, 0.16), inset -2px -2px 5px rgba(255, 255, 255, 0.82);
+      --shadow-clay-btn-hover: 0 12px 22px rgba(135, 118, 102, 0.22), inset 0 2px 3px rgba(255, 255, 255, 0.92);
 
       --font-main: 'Prompt', 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-mono: 'JetBrains Mono', monospace;
       --transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .scenic-backdrop { display: none !important; }
-    .botanical-bg {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      overflow: hidden;
+    .scenic-backdrop, .botanical-bg { display: none !important; }
+    header {
+      background: rgba(249, 245, 240, 0.95) !important;
+      border-bottom: 1.5px solid #E3D9CF !important;
+      box-shadow: 0 10px 26px rgba(135, 118, 102, 0.10) !important;
     }
-    .leaf-cluster { position: absolute; filter: drop-shadow(0 12px 24px rgba(8, 20, 14, 0.35)); }
-    .leaf-tr { top: -30px; right: -30px; width: 320px; height: 320px; opacity: 0.65; }
-    .leaf-bl { bottom: -30px; left: -35px; width: 340px; height: 340px; opacity: 0.62; }
-    .leaf-pattern {
-      position: absolute;
-      inset: 0;
-      opacity: 0.07;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cpath d='M30 130 C30 70, 90 30, 135 25 C125 80, 85 125, 30 130 Z' fill='none' stroke='%23F4ECD8' stroke-width='1.5'/%3E%3Cpath d='M30 130 L135 25' stroke='%23F4ECD8' stroke-width='1'/%3E%3C/svg%3E");
-      background-size: 160px 160px;
+    .card, .tabs {
+      background: linear-gradient(155deg, #FCFBF9 0%, #F9F5F0 58%, #F4ECE4 100%) !important;
+      border: 1.5px solid rgba(255, 255, 255, 0.92) !important;
+      box-shadow: var(--shadow-clay-card) !important;
     }
-    body.light-mode .botanical-bg { display: none !important; }
-    @media print { .botanical-bg { display: none !important; } }
-    header { background: rgba(21, 61, 54, 0.94) !important; }
-    .card, .tabs { background: linear-gradient(180deg, #2A6357 0%, #1C4D44 65%, #153D36 100%) !important; border: 1px solid rgba(244, 236, 216, 0.18); }
-    table, .feedback, .blank-input { background: #153D36 !important; color: #F4ECD8 !important; }
-    .vocab-tag, .word-chip, .opt-btn, .btn { background: #26594E !important; color: #F4ECD8 !important; }
-    .btn-home, .btn-print, .btn-download, .tab-btn.active { background: linear-gradient(180deg, #F7DBB8 0%, #E5BC92 60%, #D39F72 100%) !important; color: #3A2416 !important; }
-    .alert-box { background: linear-gradient(160deg, #62412B 0%, #442A1B 100%) !important; color: #F4ECD8 !important; }
+    table, .feedback, .blank-input {
+      background: #FCFBF9 !important;
+      color: #1E2226 !important;
+    }
+    .vocab-tag, .word-chip, .opt-btn, .btn {
+      background: linear-gradient(180deg, #FFFFFF 0%, #F9F5F0 100%) !important;
+      color: #1E2226 !important;
+      border: 1.5px solid rgba(255, 255, 255, 0.90) !important;
+    }
+    .btn-home, .btn-print, .tab-btn.active {
+      background: linear-gradient(180deg, #B9D9EC 0%, #9CC6DF 55%, #7FB3D5 100%) !important;
+      color: #1E2226 !important;
+    }
+    .btn-download {
+      background: linear-gradient(180deg, #B5D2C7 0%, #9EC0B3 55%, #7EA798 100%) !important;
+      color: #1E2226 !important;
+    }
+    .alert-box {
+      background: linear-gradient(155deg, #FBF0F0 0%, #F6DFDF 100%) !important;
+      color: #6B2C32 !important;
+      border: 1.5px solid #E8A9AD !important;
+    }
 
     /* Clean White / Print A4 Preview Mode */
     body.light-mode {
