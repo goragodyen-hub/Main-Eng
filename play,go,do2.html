@@ -9,90 +9,105 @@
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&family=Noto+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
   <style>
     /* ===================================================================
-       Soft 3D Claymorphism / Matte Ceramic Pastel Theme
-       (Warm Oat #EFEAE4, Porcelain #F9F5F0, Sage #9EC0B3, Powder Blue #A6CEE3)
+       System OS — Tactile Matte Dark-Slate & Warm Peach-Coral Theme
+       (Low-Glare Deep Petrol-Slate #1B2A2F + Luminous Coral #FF9A8B)
        =================================================================== */
     :root {
-      --bg-sky: #EFEAE4;
-      --bg-sand-light: #ECE5DD;
-      --bg-sand-mid: #E9E1D8;
-      --bg-sand-deep: #E7DFD6;
+      --bg-sky: #223338;
+      --bg-sand-light: #1E2F34;
+      --bg-sand-mid: #1B2A2F;
+      --bg-sand-deep: #162328;
 
-      --clay-cream: #F9F5F0;
-      --clay-cream-deep: #F4ECE4;
-      --clay-recessed: #EFE8DF;
+      --clay-cream: #263B40;
+      --clay-cream-deep: #1F3136;
+      --clay-recessed: #18272B;
 
-      --clay-sage: #9EC0B3;
-      --clay-sage-light: #DCEAE4;
-      --clay-sage-deep: #7EA798;
+      --clay-sage: #526A4A;
+      --clay-sage-light: #9BB874;
+      --clay-sage-deep: #465B43;
 
-      --clay-terracotta: #A6CEE3;
-      --clay-terracotta-light: #DCECF5;
-      --clay-terracotta-deep: #7FB3D5;
+      --clay-terracotta: #FF9A8B;
+      --clay-terracotta-light: #F8A695;
+      --clay-terracotta-deep: #E87A86;
 
-      --clay-honey: #DFC9BC;
-      --clay-honey-light: #F5EFE0;
-      --clay-honey-deep: #CEB3A3;
+      --clay-honey: #68BBE8;
+      --clay-honey-light: #9FD6F5;
+      --clay-honey-deep: #233D47;
 
-      --clay-rose: #F2C6C6;
-      --clay-rose-deep: #E8A9AD;
+      --clay-rose: #E87A86;
+      --clay-rose-deep: #B54D5A;
 
-      --bg-primary: #EFEAE4;
-      --bg-secondary: #F9F5F0;
-      --bg-tertiary: #F2ECE4;
-      --text-primary: #1E2226;
-      --text-secondary: #5C5854;
-      --text-muted: #8E8780;
-      --text-on-color: #1E2226;
+      --bg-primary: #1B2A2F;
+      --bg-secondary: #263B40;
+      --bg-tertiary: #2E4449;
+      --text-primary: #E9EFF0;
+      --text-secondary: #B4C5C8;
+      --text-muted: #7E9398;
+      --text-on-color: #1C2326;
 
-      --accent-play: #3B7EA1;
-      --accent-go: #3D7363;
-      --accent-do: #8C672A;
-      --accent-danger: #B25259;
-      --border-color: #E3D9CF;
+      --accent-play: #68BBE8;
+      --accent-go: #9BB874;
+      --accent-do: #FF9A8B;
+      --accent-danger: #F28B82;
+      --border-color: #3D545A;
 
-      --shadow-clay-card: 0 14px 30px rgba(135, 118, 102, 0.15), inset 0 2px 4px rgba(255, 255, 255, 0.88), inset 0 -2px 5px rgba(168, 148, 130, 0.12);
-      --shadow-clay-tile: 0 8px 18px rgba(135, 118, 102, 0.16), inset 0 2px 3px rgba(255, 255, 255, 0.85), inset 0 -2px 4px rgba(120, 105, 90, 0.14);
-      --shadow-clay-cream-tile: 0 6px 14px rgba(135, 118, 102, 0.12), inset 0 2px 3px rgba(255, 255, 255, 0.90);
-      --shadow-clay-recessed: inset 2px 3px 6px rgba(155, 138, 122, 0.16), inset -2px -2px 5px rgba(255, 255, 255, 0.82);
-      --shadow-clay-btn-hover: 0 12px 22px rgba(135, 118, 102, 0.22), inset 0 2px 3px rgba(255, 255, 255, 0.92);
+      --shadow-clay-card: 0 10px 26px rgba(10, 18, 22, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      --shadow-clay-tile: 0 6px 16px rgba(10, 18, 22, 0.40), 0 0 16px rgba(255, 154, 139, 0.22);
+      --shadow-clay-cream-tile: 0 4px 12px rgba(10, 18, 22, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      --shadow-clay-recessed: inset 2px 2px 6px rgba(8, 16, 20, 0.45);
+      --shadow-clay-btn-hover: 0 8px 20px rgba(10, 18, 22, 0.50), 0 0 18px rgba(255, 154, 139, 0.28);
 
       --font-main: 'Prompt', 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-mono: 'JetBrains Mono', monospace;
-      --transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      --transition: all 0.2s ease;
     }
     .scenic-backdrop, .botanical-bg { display: none !important; }
+    body:not(.light-mode) {
+      background-color: #1B2A2F !important;
+      background-image:
+        radial-gradient(circle at 0% 0%, rgba(228, 166, 136, 0.20) 0%, rgba(214, 152, 125, 0.08) 28%, transparent 58%),
+        linear-gradient(145deg, #223338 0%, #1B2A2F 55%, #162328 100%) !important;
+      background-attachment: fixed !important;
+    }
     header {
-      background: rgba(249, 245, 240, 0.95) !important;
-      border-bottom: 1.5px solid #E3D9CF !important;
-      box-shadow: 0 10px 26px rgba(135, 118, 102, 0.10) !important;
+      background: rgba(27, 42, 47, 0.94) !important;
+      border-bottom: 1px solid #3D545A !important;
+      box-shadow: 0 8px 22px rgba(10, 18, 22, 0.35) !important;
     }
     .card, .tabs {
-      background: linear-gradient(155deg, #FCFBF9 0%, #F9F5F0 58%, #F4ECE4 100%) !important;
-      border: 1.5px solid rgba(255, 255, 255, 0.92) !important;
+      background: #263B40 !important;
+      border: 1px solid #3D545A !important;
+      border-radius: 14px !important;
       box-shadow: var(--shadow-clay-card) !important;
     }
     table, .feedback, .blank-input {
-      background: #FCFBF9 !important;
-      color: #1E2226 !important;
+      background: #18272B !important;
+      color: #E9EFF0 !important;
+      border-color: #3D545A !important;
     }
     .vocab-tag, .word-chip, .opt-btn, .btn {
-      background: linear-gradient(180deg, #FFFFFF 0%, #F9F5F0 100%) !important;
-      color: #1E2226 !important;
-      border: 1.5px solid rgba(255, 255, 255, 0.90) !important;
+      background: #1E2F34 !important;
+      color: #E9EFF0 !important;
+      border: 1px solid #455D63 !important;
+      border-radius: 10px !important;
+    }
+    .opt-btn:hover, .btn:hover {
+      border-color: #FF9A8B !important;
     }
     .btn-home, .btn-print, .tab-btn.active {
-      background: linear-gradient(180deg, #B9D9EC 0%, #9CC6DF 55%, #7FB3D5 100%) !important;
-      color: #1E2226 !important;
+      background: linear-gradient(180deg, #F8A695 0%, #FF9A8B 100%) !important;
+      color: #1C2326 !important;
+      border: 1px solid rgba(255, 154, 139, 0.7) !important;
     }
     .btn-download {
-      background: linear-gradient(180deg, #B5D2C7 0%, #9EC0B3 55%, #7EA798 100%) !important;
-      color: #1E2226 !important;
+      background: #465B43 !important;
+      color: #E9EFF0 !important;
+      border: 1px solid #9BB874 !important;
     }
     .alert-box {
-      background: linear-gradient(155deg, #FBF0F0 0%, #F6DFDF 100%) !important;
-      color: #6B2C32 !important;
-      border: 1.5px solid #E8A9AD !important;
+      background: rgba(255, 154, 139, 0.12) !important;
+      color: #F4D2CC !important;
+      border: 1px solid rgba(255, 154, 139, 0.45) !important;
     }
 
     /* Clean White / Print A4 Preview Mode */

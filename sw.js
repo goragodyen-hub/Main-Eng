@@ -1,4 +1,4 @@
-const CACHE_NAME = "main-eng-v2-ceramic-pastel";
+const CACHE_NAME = "main-eng-v3-system-slate";
 const CORE_ASSETS = [
   "./",
   "./index.html",
